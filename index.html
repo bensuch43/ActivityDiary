@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22262a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diary">
+<title>Activity Diary</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22262a;--muted:#6b7177;--line:#e3e0d8;--accent:#d98e04;--accent-ink:#fff;--soft:#fbf1dc}
+@media (prefers-color-scheme:dark){:root{--bg:#16181a;--card:#212427;--ink:#eceae5;--muted:#9aa0a6;--line:#33373b;--soft:#3a3020}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px}
+#weekLabel{flex:1;text-align:center;font-weight:600}
+.icon{border:0;background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:12px;font-size:20px}
+nav#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 10px 8px}
+nav#days button{border:0;background:var(--card);color:var(--ink);border-radius:12px;padding:6px 0 10px;font-size:12px;position:relative}
+nav#days button b{display:block;font-size:17px}
+nav#days button.on{background:var(--accent);color:var(--accent-ink)}
+nav#days button.today:not(.on) b{color:var(--accent)}
+nav#days button.has::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor;opacity:.55}
+main{padding:0 10px calc(env(safe-area-inset-bottom) + 24px);display:grid;gap:8px}
+.dayhead{font-size:15px;margin:4px 2px 0;color:var(--muted)}
+.slot{display:grid;grid-template-columns:84px 1fr;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font:inherit;width:100%}
+.slot.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.slot .t{font-size:13px;color:var(--muted);padding-top:2px}
+.slot .what{font-weight:600}
+.empty{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft)}
+dialog{border:0;padding:0;border-radius:18px 18px 0 0;width:100%;max-width:min(560px,100%);margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.sheet{padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:12px}
+h2{margin:0;font-size:17px}
+.lbl{font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.lbl span,.lbl output{font-weight:400}
+.muted{color:var(--muted);margin:0;font-size:14px}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+#pctRow.off{opacity:.4;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px}
+.chip.on,.scale button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-top:6px}
+.scale button{padding:9px 0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px}
+.actions{display:flex;gap:8px;align-items:center}.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.menu .btn{text-align:left}
+#grid{padding:0 10px 24px;overflow-x:auto}
+#grid table{border-collapse:collapse;min-width:960px;font-size:12px;background:var(--card)}
+#grid caption{text-align:left;font-weight:600;padding:6px 0}
+#grid th,#grid td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+#grid td{width:12.5%;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media print{
+  .top,main,#toast,dialog{display:none!important}
+  #grid{display:block!important;overflow:visible;padding:0}
+  #grid table{min-width:0;width:100%;font-size:9pt;background:#fff;color:#000}
+  #grid th,#grid td{border-color:#999}
+  body{background:#fff;color:#000}
+  @page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <header>
+    <button class="icon" id="prevBtn" aria-label="Previous week">‹</button>
+    <div id="weekLabel"></div>
+    <button class="icon" id="nextBtn" aria-label="Next week">›</button>
+    <button class="icon" id="viewBtn" aria-label="Toggle week grid">▦</button>
+    <button class="icon" id="menuBtn" aria-label="Menu">⋯</button>
+  </header>
+  <nav id="days"></nav>
+</div>
+<main id="slots"></main>
+<section id="grid" hidden></section>
+<div id="toast" role="status"></div>
+
+<dialog id="editor">
+  <div class="sheet">
+    <h2 id="edTitle"></h2>
+    <label class="lbl" for="edWhat">What you did</label>
+    <textarea id="edWhat" rows="2" placeholder="e.g. Walked the dogs, audiobook"></textarea>
+    <div class="lbl">Mood</div>
+    <div id="edMoods" class="chips"></div>
+    <input type="text" id="edOther" placeholder="Other mood…" maxlength="40">
+    <div id="pctRow">
+      <label class="lbl" for="edPct">How strong <output id="edPctOut"></output></label>
+      <input type="range" id="edPct" min="0" max="100" step="5">
+    </div>
+    <div class="score" data-k="a"><div class="lbl">Achievement <span>optional · tap again to clear</span></div><div class="scale"></div></div>
+    <div class="score" data-k="c"><div class="lbl">Closeness <span>optional</span></div><div class="scale"></div></div>
+    <div class="score" data-k="e"><div class="lbl">Enjoyment <span>optional</span></div><div class="scale"></div></div>
+    <div class="actions">
+      <button class="btn ghost" id="edClear">Clear</button>
+      <span class="spacer"></span>
+      <button class="btn" id="edCancel">Cancel</button>
+      <button class="btn primary" id="edSave">Save</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="menu">
+  <div class="sheet menu">
+    <button class="btn" data-act="today">Go to this week</button>
+    <button class="btn" data-act="shareText">Share week as text</button>
+    <button class="btn" data-act="csvWeek">Export week (CSV)</button>
+    <button class="btn" data-act="csvAll">Export everything (CSV)</button>
+    <button class="btn" data-act="print">Print / save week as PDF</button>
+    <button class="btn" data-act="backup">Back up all data (JSON)</button>
+    <button class="btn" data-act="restore">Restore / import…</button>
+    <button class="btn ghost" data-act="close">Close</button>
+  </div>
+</dialog>
+
+<dialog id="restore">
+  <div class="sheet">
+    <h2>Restore / import</h2>
+    <p class="muted">Pick a backup file or paste its contents. Matching slots are overwritten; everything else is kept.</p>
+    <input type="file" id="rsFile" accept=".json,application/json">
+    <textarea id="rsText" rows="6" placeholder='{"entries": { … }}'></textarea>
+    <div class="actions"><span class="spacer"></span><button class="btn" id="rsCancel">Cancel</button><button class="btn primary" id="rsGo">Import</button></div>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* ================= CONFIG — edit to suit ================= */
+const CONFIG = {
+  storageKey: 'activityDiary.v1',   // change only if you want a fresh, separate diary
+  slots: ['6–8 am','8–10 am','10 am–12 noon','12–2 pm','2–4 pm','4–6 pm','6–8 pm','8–10 pm','10 pm–12 mn'],
+  firstSlotHour: 6,
+  slotHours: 2,
+  moods: ['Happy','Content','Calm','Relaxed','Tired','Stressed','Worried','Anxious','Sad','Low','Frustrated','Angry'],
+  defaultPct: 50
+};
+/* ========================================================= */
+
+const $ = s => document.querySelector(s);
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SCORE_KEYS = ['a','c','e'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromIso = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay()+6)%7)); };
+const dayName = d => DAYS[(d.getDay()+6)%7];
+const longDate = d => d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const wcLabel = () => weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+let db = load();
+let weekStart = mondayOf(new Date());
+let dayIdx = (new Date().getDay()+6)%7;
+let gridView = false;
+let ed = null;
+
+/* ---------- storage ---------- */
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(CONFIG.storageKey)); if (d && d.entries) return d; } catch {}
+  return { version: 1, entries: {} };
+}
+function save(){
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(db)); }
+  catch { alert('Could not save. Device storage may be full.'); }
+}
+const getEntry = (date, slot) => (db.entries[date] || {})[slot];
+function setEntry(date, slot, e){
+  if (e) (db.entries[date] ||= {})[slot] = e;
+  else if (db.entries[date]) { delete db.entries[date][slot]; if (!Object.keys(db.entries[date]).length) delete db.entries[date]; }
+  save();
+}
+function fmt(e){
+  if (!e) return '';
+  const p = [];
+  if (e.what) p.push(e.what.replace(/\.+$/,''));
+  if (e.mood) p.push(`${e.mood} ${e.pct}%`);
+  const s = SCORE_KEYS.filter(k => e[k] != null).map(k => k.toUpperCase() + e[k]);
+  if (s.length) p.push(s.join(', '));
+  return p.length ? p.join('. ') + '.' : '';
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- rendering ---------- */
+function render(){
+  const end = addDays(weekStart, 6), short = d => d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  $('#weekLabel').textContent = `${short(weekStart)} – ${short(end)} ${end.getFullYear()}`;
+  $('#viewBtn').textContent = gridView ? '☰' : '▦';
+  $('#days').hidden = $('#slots').hidden = gridView;
+  $('#grid').hidden = !gridView;
+  renderDays(); renderSlots(); renderGrid();
+}
+function renderDays(){
+  const today = iso(new Date());
+  $('#days').replaceChildren(...DAYS.map((n,i) => {
+    const d = addDays(weekStart,i), k = iso(d), b = document.createElement('button');
+    b.className = [i===dayIdx && 'on', k===today && 'today', db.entries[k] && 'has'].filter(Boolean).join(' ');
+    b.innerHTML = `${n.slice(0,3)}<b>${d.getDate()}</b>`;
+    b.onclick = () => { dayIdx = i; render(); };
+    return b;
+  }));
+}
+function renderSlots(){
+  const d = addDays(weekStart, dayIdx), date = iso(d), now = new Date();
+  const cur = date === iso(now) ? Math.floor((now.getHours() - CONFIG.firstSlotHour) / CONFIG.slotHours) : -1;
+  const h = document.createElement('h2'); h.className = 'dayhead'; h.textContent = longDate(d);
+  const cards = CONFIG.slots.map((t,i) => {
+    const e = getEntry(date,i), b = document.createElement('button');
+    b.className = 'slot' + (i === cur ? ' now' : '');
+    let body = '<span class="empty">Tap to add</span>';
+    if (e) {
+      const tags = [];
+      if (e.mood) tags.push(`${esc(e.mood)} ${e.pct}%`);
+      SCORE_KEYS.forEach(k => { if (e[k] != null) tags.push(`${k.toUpperCase()} ${e[k]}`); });
+      body = (e.what ? `<div class="what">${esc(e.what)}</div>` : '') +
+             (tags.length ? `<div class="meta">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</div>` : '');
+    }
+    b.innerHTML = `<span class="t">${t}</span><span>${body}</span>`;
+    b.onclick = () => openEditor(date, i);
+    return b;
+  });
+  $('#slots').replaceChildren(h, ...cards);
+}
+function renderGrid(){
+  const dates = DAYS.map((_,i) => addDays(weekStart,i));
+  let html = `<table><caption>Activity Diary — week commencing ${wcLabel()}</caption><thead><tr><th>Time</th>` +
+    dates.map(d => `<th>${dayName(d)}<br><small>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></th>`).join('') + '</tr></thead><tbody>';
+  CONFIG.slots.forEach((t,s) => {
+    html += `<tr><th>${t}</th>` + dates.map(d => { const k = iso(d); return `<td data-d="${k}" data-s="${s}">${esc(fmt(getEntry(k,s)))}</td>`; }).join('') + '</tr>';
+  });
+  $('#grid').innerHTML = html + '</tbody></table>';
+}
+$('#grid').onclick = ev => { const td = ev.target.closest('td'); if (td) openEditor(td.dataset.d, +td.dataset.s); };
+
+/* ---------- editor ---------- */
+function openEditor(date, slot){
+  const e = getEntry(date, slot) || {};
+  ed = { date, slot, mood: e.mood || '', a: e.a ?? null, c: e.c ?? null, e: e.e ?? null };
+  $('#edTitle').textContent = `${longDate(fromIso(date))} · ${CONFIG.slots[slot]}`;
+  $('#edWhat').value = e.what || '';
+  $('#edOther').value = ed.mood && !CONFIG.moods.includes(ed.mood) ? ed.mood : '';
+  $('#edPct').value = e.pct ?? CONFIG.defaultPct;
+  $('#edClear').hidden = !getEntry(date, slot);
+  paintEditor();
+  $('#editor').showModal();
+}
+function paintEditor(){
+  $('#edMoods').replaceChildren(...CONFIG.moods.map(m => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = m;
+    b.className = 'chip' + (ed.mood === m ? ' on' : '');
+    b.onclick = () => { ed.mood = ed.mood === m ? '' : m; $('#edOther').value = ''; paintEditor(); };
+    return b;
+  }));
+  $('#pctRow').classList.toggle('off', !ed.mood);
+  $('#edPctOut').textContent = ed.mood ? `${ed.mood} ${$('#edPct').value}%` : 'pick a mood first';
+  document.querySelectorAll('#editor .score').forEach(f => {
+    const k = f.dataset.k;
+    f.querySelector('.scale').replaceChildren(...Array.from({length: 11}, (_, n) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.className = ed[k] === n ? 'on' : '';
+      b.onclick = () => { ed[k] = ed[k] === n ? null : n; paintEditor(); };
+      return b;
+    }));
+  });
+}
+$('#edOther').oninput = ev => { ed.mood = ev.target.value.trim(); paintEditor(); };
+$('#edPct').oninput = paintEditor;
+$('#edSave').onclick = () => {
+  const o = {}, what = $('#edWhat').value.trim();
+  if (what) o.what = what;
+  if (ed.mood) { o.mood = ed.mood; o.pct = +$('#edPct').value; }
+  SCORE_KEYS.forEach(k => { if (ed[k] != null) o[k] = ed[k]; });
+  setEntry(ed.date, ed.slot, Object.keys(o).length ? o : null);
+  $('#editor').close(); render();
+};
+$('#edCancel').onclick = () => $('#editor').close();
+$('#edClear').onclick = () => { if (confirm('Clear this slot?')) { setEntry(ed.date, ed.slot, null); $('#editor').close(); render(); } };
+
+/* ---------- export / share ---------- */
+const weekDates = () => DAYS.map((_,i) => iso(addDays(weekStart,i)));
+function toCsv(dates){
+  const rows = [['Date','Day','Time','Activity','Mood','Mood %','Achievement','Closeness','Enjoyment']];
+  dates.forEach(k => {
+    const day = db.entries[k]; if (!day) return;
+    Object.keys(day).map(Number).sort((a,b) => a-b).forEach(s => {
+      const e = day[s];
+      rows.push([k, dayName(fromIso(k)), CONFIG.slots[s], e.what||'', e.mood||'', e.pct??'', e.a??'', e.c??'', e.e??'']);
+    });
+  });
+  return '\ufeff' + rows.map(r => r.map(v => { v = String(v); return /[",\r\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; }).join(',')).join('\r\n');
+}
+function weekText(){
+  const lines = [`Activity Diary — w/c ${wcLabel()}`];
+  weekDates().forEach(k => {
+    const day = db.entries[k]; if (!day) return;
+    lines.push('', longDate(fromIso(k)));
+    Object.keys(day).map(Number).sort((a,b) => a-b).forEach(s => lines.push(`  ${CONFIG.slots[s]}: ${fmt(day[s])}`));
+  });
+  return lines.join('\n');
+}
+async function shareFile(name, type, content){
+  const blob = new Blob([content], {type});
+  const file = new File([blob], name, {type});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file], title: name}); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function shareText(text){
+  if (navigator.share) {
+    try { await navigator.share({title: 'Activity Diary', text}); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); }
+  catch { shareFile('activity-diary.txt', 'text/plain', text); }
+}
+const stamp = () => iso(new Date());
+
+$('#menuBtn').onclick = () => $('#menu').showModal();
+$('#menu').addEventListener('click', async ev => {
+  const act = ev.target.dataset && ev.target.dataset.act; if (!act) return;
+  $('#menu').close();
+  switch (act) {
+    case 'today': weekStart = mondayOf(new Date()); dayIdx = (new Date().getDay()+6)%7; render(); break;
+    case 'shareText': await shareText(weekText()); break;
+    case 'csvWeek': await shareFile(`activity-diary-${iso(weekStart)}.csv`, 'text/csv', toCsv(weekDates())); break;
+    case 'csvAll': await shareFile(`activity-diary-all-${stamp()}.csv`, 'text/csv', toCsv(Object.keys(db.entries).sort())); break;
+    case 'print': renderGrid(); setTimeout(() => window.print(), 50); break;
+    case 'backup': await shareFile(`activity-diary-backup-${stamp()}.json`, 'application/json', JSON.stringify(db, null, 1)); break;
+    case 'restore': $('#rsText').value = ''; $('#rsFile').value = ''; $('#restore').showModal(); break;
+  }
+});
+
+/* ---------- import ---------- */
+function clean(e){
+  const o = {};
+  if (e.what) o.what = String(e.what).slice(0, 500);
+  if (e.mood) { o.mood = String(e.mood).slice(0, 40); o.pct = Math.max(0, Math.min(100, Math.round(+e.pct || 0))); }
+  SCORE_KEYS.forEach(k => { if (e[k] != null && e[k] !== '') { const v = Math.round(+e[k]); if (v >= 0 && v <= 10) o[k] = v; } });
+  return o;
+}
+function importData(text){
+  let d; try { d = JSON.parse(text); } catch { alert("That isn't valid JSON."); return false; }
+  const src = d && (d.entries || d);
+  if (!src || typeof src !== 'object') { alert('No entries found.'); return false; }
+  let n = 0;
+  for (const [date, slots] of Object.entries(src)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !slots || typeof slots !== 'object') continue;
+    for (const [s, e] of Object.entries(slots)) {
+      const i = +s;
+      if (!(i >= 0 && i < CONFIG.slots.length) || !e || typeof e !== 'object') continue;
+      const c = clean(e); if (!Object.keys(c).length) continue;
+      (db.entries[date] ||= {})[i] = c; n++;
+    }
+  }
+  save(); render(); toast(`Imported ${n} entr${n === 1 ? 'y' : 'ies'}`);
+  return true;
+}
+$('#rsFile').onchange = async ev => { const f = ev.target.files[0]; if (f) $('#rsText').value = await f.text(); };
+$('#rsCancel').onclick = () => $('#restore').close();
+$('#rsGo').onclick = () => { if (importData($('#rsText').value)) $('#restore').close(); };
+
+/* ---------- navigation & boot ---------- */
+$('#prevBtn').onclick = () => { weekStart = addDays(weekStart, -7); render(); };
+$('#nextBtn').onclick = () => { weekStart = addDays(weekStart, 7); render(); };
+$('#viewBtn').onclick = () => { gridView = !gridView; render(); };
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', ev => { if (ev.target === d && d.id !== 'editor') d.close(); }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
