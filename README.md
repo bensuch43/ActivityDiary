@@ -23,12 +23,16 @@ A single-page, offline-first activity and mood diary. All data stays in the brow
 
 ## Share as link
 
-**Menu**, then **Share week as link**, puts the whole visible week into the URL fragment (`#…`). Opening the link shows a preview. **Add to my diary** merges the entries into that device's diary, and the app tells you how many filled slots would be overwritten first.
+**Menu**, then **Share week as link**, puts the whole visible week into the URL fragment (`#…`). The link opens a read-only page: week summary, averages, mood mix and a day-by-day timeline. Nothing is stored on the recipient's device unless they tap **Add to my diary**, which merges the entries and warns first how many filled slots would be overwritten. The page also has **Copy as text** and **Print / PDF**.
 
 - **Format:** compact JSON, then `deflate-raw`, then base64url. The first character is `z` for compressed or `j` for plain, whichever is shorter. A busy week with 31 entries comes to about 380 characters.
 - **Privacy:** browsers never send the fragment to the web server. The diary content is still visible to anyone who has the link, and to whatever app you send it through.
 - **Mood list:** links store the built-in moods by their **position** in `CONFIG.moods`. Only add new moods to the **end** of the list. Reordering or removing moods changes how older links decode.
 - **Length:** some messaging apps cut very long URLs short. If a full week won't send cleanly, use **Export week (CSV)** or **Back up (JSON)** instead.
+
+## Printed week / PDF
+
+**Print / save week as PDF** prints a designed A4 landscape page. It has a header band with the week's totals and averages, a mood-mix bar, and the full 7 × 9 grid. A busy week is scaled down to fit one page instead of having text cut off. At less than 62% scale it runs onto a second page instead, because the text would be too small to read. Mood colours are set in `CONFIG.moodColours`.
 
 ## Accessibility and motion
 
