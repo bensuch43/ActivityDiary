@@ -1,0 +1,37 @@
+# Activity Diary (PWA)
+
+A single-page, offline-first activity and mood diary. All data stays in the browser's local storage on the device.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The app. Settings are in the `CONFIG` block at the top of the script. |
+| `sw.js` | Service worker. Precaches the app shell and serves it offline (stale-while-revalidate). |
+| `manifest.json` | Install metadata: name, colours, icons. |
+| `icon.svg`, `icon-192.png`, `icon-512.png` | App icons. |
+| `icon-maskable-512.png` | Android adaptive icon (artwork kept inside the safe zone). |
+| `apple-touch-icon.png` | iOS home-screen icon (180×180). |
+
+## Deploy
+
+1. Put all the files in one folder on any static host that serves **HTTPS**. Examples: GitHub Pages, Azure Static Web Apps, or a SharePoint-free web server. Service workers don't run over plain HTTP, except on `localhost`.
+2. Open the URL on the phone.
+   - **Android/Chrome:** use the menu, then **Install app**.
+   - **iOS/Safari:** tap **Share**, then **Add to Home Screen**.
+3. After you deploy an update, users get it on their **second** launch, because the cached copy opens first and refreshes in the background. Bump `CACHE` in `sw.js` only if you rename or remove shell files.
+
+## Share as link
+
+**Menu**, then **Share week as link**, puts the whole visible week into the URL fragment (`#…`). Opening the link shows a preview. **Add to my diary** merges the entries into that device's diary, and the app tells you how many filled slots would be overwritten first.
+
+- **Format:** compact JSON, then `deflate-raw`, then base64url. The first character is `z` for compressed or `j` for plain, whichever is shorter. A busy week with 31 entries comes to about 380 characters.
+- **Privacy:** browsers never send the fragment to the web server. The diary content is still visible to anyone who has the link, and to whatever app you send it through.
+- **Mood list:** links store the built-in moods by their **position** in `CONFIG.moods`. Only add new moods to the **end** of the list. Reordering or removing moods changes how older links decode.
+- **Length:** some messaging apps cut very long URLs short. If a full week won't send cleanly, use **Export week (CSV)** or **Back up (JSON)** instead.
+
+## Accessibility and motion
+
+- Animations switch off when the device has *Reduce motion* turned on.
+- The 3D pointer tilt only runs with a mouse or trackpad.
+- On touch screens, swipe left or right on the day list to move between days.
