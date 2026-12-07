@@ -3,7 +3,7 @@
    The app opens instantly offline; a fresh copy is fetched in the background
    and used on the next launch. Bump CACHE only if you rename/remove shell files. */
 'use strict';
-const CACHE = 'activity-diary-v3';
+const CACHE = 'activity-diary-v4';
 const SHELL = [
   './', './index.html', './manifest.json', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'

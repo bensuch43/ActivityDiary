@@ -158,6 +158,20 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bor
 @media (hover:hover){.menu .btn:hover{background:var(--surface-2)}}
 .menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px;width:auto}
 
+.range{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.range label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:46px;font:inherit;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface-2);color:var(--ink);box-shadow:inset 0 1px 2px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,142,4,.22)}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.extile{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:68px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl);transition:transform .25s var(--spring),box-shadow .2s,opacity .2s}
+.extile .ic{grid-row:span 2;width:26px;height:26px;color:var(--accent-text)}
+.extile b{font-weight:700}.extile small{font-size:12px;line-height:1.3;color:var(--muted)}
+.extile:active{transform:scale(.96)}
+.extile:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
 /* ================= Week grid ================= */
 #grid{padding:0 12px 32px;overflow-x:auto;animation:fade .35s ease-out}
 #grid table{border-collapse:separate;border-spacing:0;min-width:960px;margin:0 auto;font-size:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-1)}
@@ -231,7 +245,8 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
   @page{size:A4 landscape;margin:9mm}
   html,body{background:#fff!important}
   body>*:not(#print){display:none!important}
-  #print{display:block!important;zoom:var(--z,1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-page{zoom:var(--z,1);break-after:page}.pr-page:last-child{break-after:auto}
 }
 .pr-band{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding:3.6mm 6mm 4.6mm;border-radius:4mm;color:#fff;
   background:radial-gradient(60% 140% at 100% 0%,rgba(245,181,61,.35),transparent 60%),linear-gradient(135deg,#30353b,#16181a)}
@@ -254,6 +269,7 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
 .pr-grid tbody th{background:#faf8f3;color:#5d646b;font-weight:700}
 .pr-grid tbody tr{height:15mm;break-inside:avoid}
 .pr-grid .we{background:#fcfaf5}.pr-grid thead .we{background:#f1e7d2}
+.pr-grid td.out{background:repeating-linear-gradient(135deg,#f3f0e9 0 1.1mm,#fff 1.1mm 2.2mm)}.pr-grid thead th.out{color:#a59c8f}
 .pr-grid td b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:650}
 .pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6mm 1.6mm;margin-top:.8mm}
 .pm{display:inline-flex;align-items:center;gap:1.2mm;padding:.2mm 1.8mm .2mm 1.4mm;border-radius:3mm;background:#fbefd6;color:#7a4f00;font-size:6.6pt;font-weight:700}
@@ -325,13 +341,37 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
     <button class="btn" data-act="today"><svg class="ic"><use href="#i-cal"/></svg>Go to this week</button>
     <hr>
     <button class="btn" data-act="shareLink"><svg class="ic"><use href="#i-link"/></svg>Share week as link</button>
-    <button class="btn" data-act="shareText"><svg class="ic"><use href="#i-share"/></svg>Share week as text</button>
-    <button class="btn" data-act="csvWeek"><svg class="ic"><use href="#i-sheet"/></svg>Export week (CSV)</button>
-    <button class="btn" data-act="csvAll"><svg class="ic"><use href="#i-sheet"/></svg>Export everything (CSV)</button>
+    <button class="btn" data-act="export"><svg class="ic"><use href="#i-sheet"/></svg>Export a date range…</button>
     <button class="btn" data-act="print"><svg class="ic"><use href="#i-print"/></svg>Print / save week as PDF</button>
     <hr>
     <button class="btn" data-act="backup"><svg class="ic"><use href="#i-down"/></svg>Back up all data (JSON)</button>
     <button class="btn" data-act="restore"><svg class="ic"><use href="#i-up"/></svg>Restore / import…</button>
+  </div>
+</dialog>
+
+<dialog id="export">
+  <div class="sheet">
+    <div class="grip" tabindex="-1" autofocus></div>
+    <h2>Export a date range</h2>
+    <div class="chips" id="exPresets">
+      <button type="button" class="chip" data-p="week">This week</button>
+      <button type="button" class="chip" data-p="lastweek">Last week</button>
+      <button type="button" class="chip" data-p="4w">Last 4 weeks</button>
+      <button type="button" class="chip" data-p="month">This month</button>
+      <button type="button" class="chip" data-p="lastmonth">Last month</button>
+      <button type="button" class="chip" data-p="all">Everything</button>
+    </div>
+    <div class="range">
+      <label for="exFrom">From<input type="date" id="exFrom"></label>
+      <label for="exTo">To<input type="date" id="exTo"></label>
+    </div>
+    <p class="muted" id="exInfo" role="status"></p>
+    <div class="exgrid" id="exGrid">
+      <button type="button" class="extile" data-ex="pdf"><svg class="ic"><use href="#i-print"/></svg><b>PDF</b><small>One A4 page per week</small></button>
+      <button type="button" class="extile" data-ex="link"><svg class="ic"><use href="#i-link"/></svg><b>Share link</b><small id="exLinkInfo"></small></button>
+      <button type="button" class="extile" data-ex="csv"><svg class="ic"><use href="#i-sheet"/></svg><b>CSV</b><small>For Excel or Sheets</small></button>
+      <button type="button" class="extile" data-ex="text"><svg class="ic"><use href="#i-share"/></svg><b>Text</b><small>Share or copy</small></button>
+    </div>
   </div>
 </dialog>
 
@@ -363,7 +403,8 @@ const CONFIG = {
   // Colours used for the mood mix and timeline on shared pages and the printed week.
   moodColours: {Happy:'#e8a317', Content:'#8fb339', Calm:'#3fa98c', Relaxed:'#4a9fc4', Tired:'#9aa0a6', Stressed:'#e07b39',
                 Worried:'#c26a9b', Anxious:'#a4559a', Sad:'#5b7fd1', Low:'#7466c0', Frustrated:'#d9534f', Angry:'#b3302c'},
-  defaultPct: 50
+  defaultPct: 50,
+  shareLinkMaxChars: 8000   // longer ranges are offered as PDF/CSV only; links past ~2,000 characters may be cut short by some apps
 };
 /* ========================================================= */
 
@@ -625,16 +666,25 @@ function toCsv(dates){
   });
   return '﻿' + rows.map(r => r.map(v => { v = String(v); return /[",\r\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; }).join(',')).join('\r\n');
 }
-function entriesText(entries, start){
+const rangeDates = (from, to) => { const out = []; for (let d = new Date(from); d <= to; d = addDays(d, 1)) out.push(iso(d)); return out; };
+const dayCount = (from, to) => Math.round((to - from) / 864e5) + 1;
+const isWeekRange = (from, to) => from.getDay() === 1 && dayCount(from, to) === 7;
+const fullDate = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+function rangeTitle(from, to){
+  if (isWeekRange(from, to)) return `Week commencing ${wcLabel(from)}`;
+  if (iso(from) === iso(to)) return `${longDate(from)} ${from.getFullYear()}`;
+  return from.getFullYear() === to.getFullYear() ? `${shortDate(from)} – ${fullDate(to)}` : `${fullDate(from)} – ${fullDate(to)}`;
+}
+const countEntries = (entries, dates) => dates.reduce((n, k) => n + Object.keys(entries[k] || {}).length, 0);
+function entriesText(entries, dates){
   const lines = [];
-  weekDates(start).forEach(k => {
+  dates.forEach(k => {
     const day = entries[k]; if (!day) return;
     lines.push('', longDate(fromIso(k)));
     Object.keys(day).map(Number).sort((a,b) => a-b).forEach(s => lines.push(`  ${CONFIG.slots[s]}: ${fmt(day[s])}`));
   });
   return lines;
 }
-const weekText = () => [`Activity Diary — w/c ${wcLabel()}`, ...entriesText(db.entries, weekStart)].join('\n');
 async function shareFile(name, type, content){
   const blob = new Blob([content], {type});
   const file = new File([blob], name, {type});
@@ -659,16 +709,17 @@ const stamp = () => iso(new Date());
 
 /* ---------- share as link ----------
    URL = page address + "#" + code. The code lives in the fragment, so it is never sent to the web server.
-   Payload: [1, yyyymmdd, [[day*slots+slot, what, mood, pct, scores], …]]
+   Payload: [2, yyyymmdd (first day), number of days, [[day*slots+slot, what, mood, pct, scores], …]]
+     (version 1 links, [1, yyyymmdd, rows], are always one 7-day week and still open)
      mood   = index into CONFIG.moods, or the custom text; "" when none
      scores = one char each for A/C/E, base-11 (0–9, a=10), "-" when unset; trailing "-" dropped
    Code: "z" + base64url(deflate-raw(JSON)) or "j" + base64url(JSON), whichever is shorter. */
 const b64u = bytes => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
 const unb64u = str => Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
 const pipeBytes = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
-async function encodeWeek(){
+async function encodeRange(dates){
   const rows = [], n = CONFIG.slots.length;
-  weekDates().forEach((k, d) => {
+  dates.forEach((k, d) => {
     const day = db.entries[k]; if (!day) return;
     Object.keys(day).map(Number).sort((a,b) => a-b).forEach(s => {
       const e = day[s], mi = e.mood ? CONFIG.moods.indexOf(e.mood) : -1;
@@ -679,7 +730,7 @@ async function encodeWeek(){
     });
   });
   if (!rows.length) return '';
-  const raw = new TextEncoder().encode(JSON.stringify([1, +iso(weekStart).replace(/-/g,''), rows]));
+  const raw = new TextEncoder().encode(JSON.stringify([2, +dates[0].replace(/-/g,''), dates.length, rows]));
   let code = 'j' + b64u(raw);
   if (typeof CompressionStream === 'function') {
     try { const z = 'z' + b64u(await pipeBytes(raw, new CompressionStream('deflate-raw'))); if (z.length < code.length) code = z; } catch {}
@@ -689,29 +740,34 @@ async function encodeWeek(){
 async function decodeShare(code){
   const bytes = unb64u(code.slice(1));
   const raw = code[0] === 'z' ? await pipeBytes(bytes, new DecompressionStream('deflate-raw')) : bytes;
-  const [v, ws, rows] = JSON.parse(new TextDecoder().decode(raw));
-  if (v !== 1 || !Array.isArray(rows)) throw new Error('format');
+  const data = JSON.parse(new TextDecoder().decode(raw));
+  const [v, ws] = data, len = v === 1 ? 7 : data[2], rows = v === 1 ? data[2] : data[3];
+  if (!(v === 1 || v === 2) || !Array.isArray(rows) || !(len >= 1 && len <= 3660)) throw new Error('format');
   const s = String(ws), start = fromIso(`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`), n = CONFIG.slots.length;
   if (isNaN(start)) throw new Error('date');
   const entries = {};
   rows.forEach(([pos, what = '', mood = '', pct = '', sc = '']) => {
     const d = Math.floor(pos / n), slot = pos % n;
-    if (!(d >= 0 && d < 7)) return;
+    if (!(d >= 0 && d < len)) return;
     const e = { what, pct };
     if (mood !== '') e.mood = typeof mood === 'number' ? CONFIG.moods[mood] : mood;
     [...String(sc)].forEach((ch, i) => { if (ch !== '-' && SCORE_KEYS[i]) e[SCORE_KEYS[i]] = parseInt(ch, 11); });
     const c = clean(e);
     if (Object.keys(c).length) (entries[iso(addDays(start, d))] ||= {})[slot] = c;
   });
-  return { start, entries };
+  return { from: start, to: addDays(start, len - 1), entries };
 }
 let shareCode = null;   // computed when the menu opens, so the share sheet still counts as a user gesture
+const linkBase = () => location.href.split('#')[0];
 async function shareLink(){
   const code = await shareCode;
   if (!code) { toast('Nothing logged this week'); return; }
-  const url = `${location.href.split('#')[0]}#${code}`;
+  await shareUrl(code, `Activity Diary — w/c ${wcLabel()}`);
+}
+async function shareUrl(code, title){
+  const url = `${linkBase()}#${code}`;
   if (navigator.share) {
-    try { await navigator.share({title: `Activity Diary — w/c ${wcLabel()}`, url}); return; }
+    try { await navigator.share({title, url}); return; }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(url); toast(`Link copied · ${url.length} characters`); }
@@ -729,9 +785,9 @@ async function checkHash(){
 }
 
 /* ---------- week summary (shared page + printed week) ---------- */
-function weekStats(entries, start){
+function rangeStats(entries, dates){
   let n = 0, days = 0; const moods = new Map(), sum = {a:[0,0], c:[0,0], e:[0,0]};
-  weekDates(start).forEach(k => {
+  dates.forEach(k => {
     const list = Object.values(entries[k] || {}); if (list.length) days++;
     list.forEach(e => { n++; if (e.mood) moods.set(e.mood, (moods.get(e.mood) || 0) + 1);
       SCORE_KEYS.forEach(q => { if (e[q] != null) { sum[q][0] += e[q]; sum[q][1]++; } }); });
@@ -750,15 +806,15 @@ function moodBar(st){
 
 /* ---------- shared week page (read-only until "Add to my diary") ---------- */
 function renderShare(){
-  const {entries, start} = pending, st = weekStats(entries, start), end = addDays(start, 6);
+  const {entries, from, to} = pending, dates = rangeDates(from, to), N = dates.length, st = rangeStats(entries, dates), wk = isWeekRange(from, to);
   let clash = 0;
   for (const [k, day] of Object.entries(entries)) for (const s of Object.keys(day)) if (getEntry(k, +s)) clash++;
   const tile = (k, v, f) => `<div class="stat"><span class="k">${k}</span><b>${v}</b>${f != null ? `<span class="meter"><i style="--f:${f.toFixed(3)}"></i></span>` : ''}</div>`;
   const avg = q => st.avg[q] == null ? tile(`Avg ${SCORE_NAMES[q].toLowerCase()}`, '–') : tile(`Avg ${SCORE_NAMES[q].toLowerCase()}`, st.avg[q].toFixed(1), st.avg[q] / 10);
-  const days = weekDates(start).map((k, i) => {
+  const days = dates.map((k, i) => {
     const day = entries[k]; if (!day) return '';
     const slots = Object.keys(day).map(Number).sort((a, b) => a - b);
-    return `<section class="sv-day enter" style="--i:${i + 2}"><h2>${esc(longDate(fromIso(k)))}<span>${plural(slots.length, 'entry', 'entries')}</span></h2><ol class="sv-tl">` +
+    return `<section class="sv-day enter" style="--i:${Math.min(i, 12) + 2}"><h2>${esc(longDate(fromIso(k)))}<span>${plural(slots.length, 'entry', 'entries')}</span></h2><ol class="sv-tl">` +
       slots.map(s => { const e = day[s];
         return `<li style="--mc:${e.mood ? moodColour(e.mood) : 'var(--line)'}"><time>${CONFIG.slots[s]}</time><div class="sv-card">` +
           (e.what ? `<b>${esc(e.what)}</b>` : '') +
@@ -769,9 +825,9 @@ function renderShare(){
   $('#shareView').innerHTML = `
     <div class="sv-hero">
       <span class="eyebrow"><svg class="ic"><use href="#i-link"/></svg>Shared from Activity Diary</span>
-      <h1>${shortDate(start)} – ${shortDate(end)} ${end.getFullYear()}</h1>
-      <p>Week commencing ${esc(wcLabel(start))} · ${plural(st.n, 'entry', 'entries')} across ${plural(st.days, 'day', 'days')}</p>
-      <div class="sv-stats">${tile('Entries', st.n, st.n / (7 * CONFIG.slots.length))}${tile('Days logged', `${st.days}/7`, st.days / 7)}${SCORE_KEYS.map(avg).join('')}</div>
+      <h1>${wk ? `${shortDate(from)} – ${shortDate(to)} ${to.getFullYear()}` : esc(rangeTitle(from, to))}</h1>
+      <p>${wk ? `Week commencing ${esc(wcLabel(from))}` : plural(N, 'day', 'days')} · ${plural(st.n, 'entry', 'entries')} across ${plural(st.days, 'day', 'days')}</p>
+      <div class="sv-stats">${tile('Entries', st.n, st.n / (N * CONFIG.slots.length))}${tile('Days logged', `${st.days}/${N}`, st.days / N)}${SCORE_KEYS.map(avg).join('')}</div>
       ${st.moods.length ? `<div class="sv-moods"><span class="k">Mood mix</span>${moodBar(st)}</div>` : ''}
       <div class="sv-actions">
         <button class="btn primary" data-sv="add">Add to my diary</button>
@@ -793,71 +849,142 @@ function closeShare(){
 }
 $('#shareView').addEventListener('click', async ev => {
   const b = ev.target.closest('[data-sv]'); if (!b || !pending) return;
-  const {entries, start} = pending;
+  const {entries, from, to} = pending, dates = rangeDates(from, to);
   switch (b.dataset.sv) {
     case 'add': {
       let n = 0;
       for (const [k, day] of Object.entries(entries)) for (const [s, e] of Object.entries(day)) { (db.entries[k] ||= {})[s] = e; n++; }
       save(); closeShare();
-      const dir = Math.sign(start - weekStart);
-      weekStart = start; dayIdx = Math.max(0, weekDates().findIndex(k => db.entries[k])); gridView = false;
+      const first = fromIso(dates.find(k => entries[k]) || iso(from)), dir = Math.sign(mondayOf(first) - weekStart);
+      weekStart = mondayOf(first); dayIdx = (first.getDay() + 6) % 7; gridView = false;
       anim = {day: true, week: true, dir: dir || 1}; render(); window.scrollTo(0, 0); toast(`Added ${plural(n, 'entry', 'entries')}`);
       break;
     }
     case 'copy': {
-      const text = [`Activity Diary — w/c ${wcLabel(start)}`, ...entriesText(entries, start)].join('\n');
+      const text = [`Activity Diary — ${rangeTitle(from, to)}`, ...entriesText(entries, dates)].join('\n');
       try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); } catch { shareText(text); }
       break;
     }
-    case 'print': renderPrint(entries, start); setTimeout(() => window.print(), 50); break;
+    case 'print': printRange(entries, from, to); break;
     case 'close': closeShare(); render(); break;
   }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && pending && !document.querySelector('dialog[open]')) { closeShare(); render(); } });
 
-/* ---------- printed week ---------- */
-function renderPrint(entries, start){
-  const st = weekStats(entries, start), dates = weekDates(start);
+/* ---------- printed weeks (one A4 landscape page per week) ---------- */
+function renderPrint(entries, from, to = addDays(from, 6)){
+  const inRange = new Set(rangeDates(from, to)), weeks = [];
+  for (let m = mondayOf(from); m <= to; m = addDays(m, 7)) weeks.push(m);
+  const pages = weeks.length === 1 ? weeks : weeks.filter(m => weekDates(m).some(k => inRange.has(k) && entries[k]));   // skip empty weeks in long ranges
+  const sub = isWeekRange(from, to) ? '' : rangeTitle(from, to);
+  $('#print').innerHTML = pages.map((m, i) => printPage(entries, m, inRange, sub && `${sub} · page ${i + 1} of ${pages.length}`)).join('');
+  fitPrint();
+  return pages.length;
+}
+function printPage(entries, start, inRange, sub){
+  const dates = weekDates(start), live = dates.filter(k => inRange.has(k)), st = rangeStats(entries, live);
   const kpi = (v, k) => `<div class="pr-kpi"><b>${v}</b><span>${k}</span></div>`;
   const avg = q => st.avg[q] == null ? '–' : st.avg[q].toFixed(1);
+  const cls = (k, i) => { const c = [i > 4 && 'we', !inRange.has(k) && 'out'].filter(Boolean).join(' '); return c ? ` class="${c}"` : ''; };
   const rows = CONFIG.slots.map((t, s) => `<tr><th>${t}</th>` + dates.map((k, i) => {
-    const e = (entries[k] || {})[s], cls = i > 4 ? ' class="we"' : '';
-    if (!e) return `<td${cls}></td>`;
+    const e = inRange.has(k) && (entries[k] || {})[s];
+    if (!e) return `<td${cls(k, i)}></td>`;
     const sc = SCORE_KEYS.filter(q => e[q] != null).map(q => `${q.toUpperCase()} ${e[q]}`).join(' · ');
-    return `<td${cls}>${e.what ? `<b>${esc(e.what)}</b>` : ''}` +
+    return `<td${cls(k, i)}>${e.what ? `<b>${esc(e.what)}</b>` : ''}` +
       (e.mood || sc ? '<span class="pr-meta">' +
         (e.mood ? `<span class="pm"><i style="background:${moodColour(e.mood)}"></i>${esc(e.mood)} ${e.pct}%</span>` : '') +
         (sc ? `<span class="ps">${sc}</span>` : '') + '</span>' : '') + '</td>';
   }).join('') + '</tr>').join('');
-  $('#print').innerHTML = `
-    <div class="pr-band"><div><div class="pr-eyebrow">Activity Diary</div><h1>Week commencing ${esc(wcLabel(start))}</h1></div>
-      <div class="pr-kpis">${kpi(st.n, 'Entries')}${kpi(`${st.days}/7`, 'Days logged')}${kpi(avg('a'), 'Avg achievement')}${kpi(avg('c'), 'Avg closeness')}${kpi(avg('e'), 'Avg enjoyment')}</div></div>
+  return `<section class="pr-page">
+    <div class="pr-band"><div><div class="pr-eyebrow">Activity Diary${sub ? ` · ${esc(sub)}` : ''}</div><h1>Week commencing ${esc(wcLabel(start))}</h1></div>
+      <div class="pr-kpis">${kpi(st.n, 'Entries')}${kpi(`${st.days}/${live.length}`, 'Days logged')}${kpi(avg('a'), 'Avg achievement')}${kpi(avg('c'), 'Avg closeness')}${kpi(avg('e'), 'Avg enjoyment')}</div></div>
     ${st.moods.length ? `<div class="pr-moods"><span>Mood mix</span>${moodBar(st)}</div>` : '<div style="height:3mm"></div>'}
-    <table class="pr-grid"><thead><tr><th>Time</th>${dates.map((k, i) => `<th${i > 4 ? ' class="we"' : ''}>${dayName(fromIso(k))}<small>${shortDate(fromIso(k))}</small></th>`).join('')}</tr></thead>
+    <table class="pr-grid"><thead><tr><th>Time</th>${dates.map((k, i) => `<th${cls(k, i)}>${dayName(fromIso(k))}<small>${shortDate(fromIso(k))}</small></th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody></table>
-    <div class="pr-foot"><span>A Achievement · C Closeness · E Enjoyment (0–10) · mood strength 0–100%</span><span>Printed ${esc(new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}))}</span></div>`;
-  fitPrint();
+    <div class="pr-foot"><span>A Achievement · C Closeness · E Enjoyment (0–10) · mood strength 0–100%${live.length < 7 ? ' · hatched days are outside the range' : ''}</span><span>Printed ${esc(new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}))}</span></div>
+  </section>`;
 }
 /* Scale a busy week down so it still fits one A4 landscape page (9 mm margins), rather than clipping text.
    Lays out at width W/z, which zoom z brings back to W; iterates because a wider layout makes rows shorter. */
 function fitPrint(){
-  const el = $('#print'), mm = 96 / 25.4, W = 279 * mm, H = 190 * mm;
-  el.style.width = ''; el.style.removeProperty('--z'); el.classList.add('measure');
-  let z = 1;
-  for (let i = 0; i < 5; i++) {
-    el.style.width = `${W / z}px`;
-    const nz = Math.min(1, H / el.scrollHeight);
-    if (Math.abs(nz - z) < .004) { z = nz; break; }
-    z = nz;
-  }
-  el.classList.remove('measure');
-  z = Math.max(z, .62);   // below this the text gets too small; let it run to a second page instead
-  el.style.width = z < 1 ? `${W / z}px` : '';
-  if (z < 1) el.style.setProperty('--z', z.toFixed(3));
+  const root = $('#print'), mm = 96 / 25.4, W = 279 * mm, H = 190 * mm;
+  root.classList.add('measure');
+  root.querySelectorAll('.pr-page').forEach(el => {
+    el.style.width = ''; el.style.removeProperty('--z');
+    let z = 1;
+    for (let i = 0; i < 5; i++) {
+      el.style.width = `${W / z}px`;
+      const nz = Math.min(1, H / el.scrollHeight);
+      if (Math.abs(nz - z) < .004) { z = nz; break; }
+      z = nz;
+    }
+    z = Math.max(z, .62);   // below this the text gets too small; let the week run to a second page instead
+    el.style.width = z < 1 ? `${W / z}px` : '';
+    if (z < 1) el.style.setProperty('--z', z.toFixed(3));
+  });
+  root.classList.remove('measure');
 }
+function printRange(entries, from, to){
+  renderPrint(entries, from, to);
+  const title = document.title;   // most browsers use the page title as the PDF file name
+  document.title = isWeekRange(from, to) ? `Activity Diary w-c ${iso(from)}` : `Activity Diary ${iso(from)} to ${iso(to)}`;
+  window.addEventListener('afterprint', () => { document.title = title; }, {once: true});
+  setTimeout(() => window.print(), 300);
+}
+
+/* ---------- export a date range ---------- */
+const ex = {from: null, to: null, code: '', tok: 0};
+function presetRange(p){
+  const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate()), m = mondayOf(today), y = t.getFullYear(), mo = t.getMonth();
+  switch (p) {
+    case 'week': return [m, addDays(m, 6)];
+    case 'lastweek': return [addDays(m, -7), addDays(m, -1)];
+    case '4w': return [addDays(m, -21), addDays(m, 6)];
+    case 'month': return [new Date(y, mo, 1), new Date(y, mo + 1, 0)];
+    case 'lastmonth': return [new Date(y, mo - 1, 1), new Date(y, mo, 0)];
+    case 'all': { const ks = Object.keys(db.entries).sort(); return ks.length ? [fromIso(ks[0]), fromIso(ks[ks.length - 1])] : [today, today]; }
+  }
+}
+function setRange(from, to){ ex.from = from; ex.to = to; $('#exFrom').value = from ? iso(from) : ''; $('#exTo').value = to ? iso(to) : ''; paintExport(); }
+async function paintExport(){
+  const ok = ex.from && ex.to && ex.from <= ex.to, dates = ok ? rangeDates(ex.from, ex.to) : [], n = ok ? countEntries(db.entries, dates) : 0;
+  $('#exPresets').querySelectorAll('.chip').forEach(b => {
+    const [f, t] = presetRange(b.dataset.p), on = ok && iso(f) === iso(ex.from) && iso(t) === iso(ex.to);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+  $('#exInfo').textContent = !ok ? 'Pick a start date on or before the end date.'
+    : `${rangeTitle(ex.from, ex.to)} · ${plural(dates.length, 'day', 'days')} · ${n ? plural(n, 'entry', 'entries') : 'nothing logged'}`;
+  $('#exGrid').querySelectorAll('.extile').forEach(b => { b.disabled = !n; });
+  const info = $('#exLinkInfo'), tok = ++ex.tok;
+  ex.code = '';
+  if (!n) { info.textContent = 'Nothing to share'; return; }
+  info.textContent = 'Working…'; $('[data-ex=link]').disabled = true;
+  const code = await encodeRange(dates);
+  if (tok !== ex.tok) return;   // range changed while compressing
+  const len = linkBase().length + 1 + code.length, max = CONFIG.shareLinkMaxChars;
+  ex.code = len <= max ? code : '';
+  $('[data-ex=link]').disabled = !ex.code;
+  info.textContent = len > max ? 'Too long for a link: use PDF or CSV' : `${len.toLocaleString('en-GB')} characters${len > 2000 ? ' · may be cut short in some apps' : ''}`;
+}
+function openExport(){ setRange(weekStart, addDays(weekStart, 6)); $('#export').showModal(); }
+$('#exPresets').onclick = ev => { const b = ev.target.closest('[data-p]'); if (b) setRange(...presetRange(b.dataset.p)); };
+$('#exFrom').onchange = $('#exTo').onchange = () => {
+  const f = $('#exFrom').value, t = $('#exTo').value;
+  ex.from = f ? fromIso(f) : null; ex.to = t ? fromIso(t) : null; paintExport();
+};
+$('#exGrid').onclick = async ev => {
+  const b = ev.target.closest('[data-ex]'); if (!b || b.disabled) return;
+  const {from, to} = ex, dates = rangeDates(from, to), tag = `${iso(from)}-to-${iso(to)}`;
+  switch (b.dataset.ex) {
+    case 'pdf': closeSheet($('#export')); printRange(db.entries, from, to); break;
+    case 'link': await shareUrl(ex.code, `Activity Diary — ${rangeTitle(from, to)}`); break;
+    case 'csv': await shareFile(`activity-diary-${tag}.csv`, 'text/csv', toCsv(dates)); break;
+    case 'text': await shareText([`Activity Diary — ${rangeTitle(from, to)}`, ...entriesText(db.entries, dates)].join('\n')); break;
+  }
+};
 window.addEventListener('hashchange', checkHash);
 
-$('#menuBtn').onclick = () => { shareCode = encodeWeek(); $('#menu').showModal(); };
+$('#menuBtn').onclick = () => { shareCode = encodeRange(weekDates()); $('#menu').showModal(); };
 $('#menu').addEventListener('click', async ev => {
   const btn = ev.target.closest('[data-act]'); if (!btn) return;
   const act = btn.dataset.act;
@@ -865,10 +992,8 @@ $('#menu').addEventListener('click', async ev => {
   switch (act) {
     case 'today': goToday(); break;
     case 'shareLink': await shareLink(); break;
-    case 'shareText': await shareText(weekText()); break;
-    case 'csvWeek': await shareFile(`activity-diary-${iso(weekStart)}.csv`, 'text/csv', toCsv(weekDates())); break;
-    case 'csvAll': await shareFile(`activity-diary-all-${stamp()}.csv`, 'text/csv', toCsv(Object.keys(db.entries).sort())); break;
-    case 'print': renderPrint(db.entries, weekStart); setTimeout(() => window.print(), 300); break;
+    case 'export': setTimeout(openExport, 240); break;
+    case 'print': printRange(db.entries, weekStart, addDays(weekStart, 6)); break;
     case 'backup': await shareFile(`activity-diary-backup-${stamp()}.json`, 'application/json', JSON.stringify(db, null, 1)); break;
     case 'restore': $('#rsText').value = ''; $('#rsFile').value = ''; setTimeout(() => $('#restore').showModal(), 240); break;
   }

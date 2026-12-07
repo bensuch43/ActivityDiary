@@ -21,11 +21,22 @@ A single-page, offline-first activity and mood diary. All data stays in the brow
    - **iOS/Safari:** tap **Share**, then **Add to Home Screen**.
 3. After you deploy an update, users get it on their **second** launch, because the cached copy opens first and refreshes in the background. Bump `CACHE` in `sw.js` only if you rename or remove shell files.
 
+## Export a date range
+
+**Menu**, then **Export a date range…**, opens a sheet with presets (This week, Last week, Last 4 weeks, This month, Last month, Everything) and From/To date pickers. The sheet opens on the week you're looking at. It shows the range, the number of days and the number of entries. Then choose:
+
+- **PDF:** one A4 landscape page per Monday–Sunday week. Weeks with nothing logged are skipped. Days outside the range are hatched, and each page header shows the range and its page number.
+- **Share link:** the whole range in one link. The sheet shows the link's length before you send it. Past `CONFIG.shareLinkMaxChars` (8,000), the link option switches off.
+- **CSV:** one row per entry, named `activity-diary-<from>-to-<to>.csv`.
+- **Text:** a plain-text summary to share or copy.
+
+The menu's **Share week as link** and **Print / save week as PDF** still give you the viewed week in one tap.
+
 ## Share as link
 
 **Menu**, then **Share week as link**, puts the whole visible week into the URL fragment (`#…`). The link opens a read-only page: week summary, averages, mood mix and a day-by-day timeline. Nothing is stored on the recipient's device unless they tap **Add to my diary**, which merges the entries and warns first how many filled slots would be overwritten. The page also has **Copy as text** and **Print / PDF**.
 
-- **Format:** compact JSON, then `deflate-raw`, then base64url. The first character is `z` for compressed or `j` for plain, whichever is shorter. A busy week with 31 entries comes to about 380 characters.
+- **Format (version 2):** `[2, first day yyyymmdd, number of days, rows]`. Version 1 links (one week) still open. Compact JSON, then `deflate-raw`, then base64url. The first character is `z` for compressed or `j` for plain, whichever is shorter. A busy week with 31 entries comes to about 380 characters.
 - **Privacy:** browsers never send the fragment to the web server. The diary content is still visible to anyone who has the link, and to whatever app you send it through.
 - **Mood list:** links store the built-in moods by their **position** in `CONFIG.moods`. Only add new moods to the **end** of the list. Reordering or removing moods changes how older links decode.
 - **Length:** some messaging apps cut very long URLs short. If a full week won't send cleanly, use **Export week (CSV)** or **Back up (JSON)** instead.
