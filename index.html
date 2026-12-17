@@ -277,6 +277,106 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
 .ps{color:#6b7177;font-size:6.6pt;font-weight:600}
 .pr-foot{display:flex;justify-content:space-between;margin:2.2mm 1mm 0;font-size:6.4pt;color:#6b7177}
 @media print{.sv-hero,.meter i{animation:none}}
+
+/* ================= Mode Switcher (Diary / Values / Thoughts) ================= */
+.mode-bar{max-width:620px;margin:0 auto;padding:0 12px 10px;display:flex;gap:6px;align-items:center}
+.mode-tabs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:15px;
+  background:var(--surface-2);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.mode-tab{border:0;background:transparent;border-radius:11px;min-height:36px;padding:6px 8px;
+  font-size:13px;font-weight:700;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+.mode-tab:active{transform:scale(.97)}
+.mode-tab.on{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--on-accent);
+  box-shadow:0 6px 14px -8px rgba(217,142,4,.85),inset 0 1px 0 rgba(255,255,255,.45)}
+.mode-export{min-height:44px;padding:0 12px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl);
+  font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mode-export .ic{width:17px;height:17px;color:var(--accent-text)}
+
+/* ================= Shared Module Panel ================= */
+.module{max-width:620px;margin:0 auto;padding:2px 12px calc(env(safe-area-inset-bottom) + 36px);display:grid;gap:12px}
+.mod-hero{display:grid;gap:10px;padding:16px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl)}
+.mod-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mod-head h2{margin:0;font-size:21px;font-weight:750;letter-spacing:-.02em}
+.mod-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{padding:10px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);display:grid;gap:2px}
+.kpi span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* ================= Values Compass ================= */
+.radar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 2px}
+.radar-wrap svg{width:100%;max-width:340px;height:auto}
+.radar-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:600}
+.radar-legend span{display:inline-flex;align-items:center;gap:6px}
+.radar-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.v-card{padding:14px 16px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl);display:grid;gap:10px}
+.v-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v-title{font-weight:750;font-size:15.5px;letter-spacing:-.01em}
+.v-badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--soft-ink);white-space:nowrap}
+.v-badge.gap{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.v-badge.ok{background:rgba(63,169,140,.14);color:#2d826b}
+.v-prompt{font-size:12.5px;color:var(--muted);margin:0;line-height:1.4}
+.v-scale-lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)}
+.v-scale-lbl b{color:var(--accent-text);font-variant-numeric:tabular-nums}
+
+/* ================= Thought Record ================= */
+.tr-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tr-list{display:grid;gap:10px}
+.tr-card{padding:14px 16px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl);display:grid;gap:8px;cursor:pointer;text-align:left}
+.tr-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--sh-1)}
+.tr-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:650}
+.tr-card-sit{font-weight:650;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.tr-editor{padding:16px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--sh-1),var(--hl);display:grid;gap:12px}
+.tr-emo-row{display:grid;grid-template-columns:1fr auto 44px;gap:8px;align-items:center;padding:6px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.tr-emo-row input[type=range]{height:24px}
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.habit-btn{text-align:left;padding:10px 11px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:grid;gap:3px;transition:border-color .15s,background .15s,transform .12s}
+.habit-btn:active{transform:scale(.98)}
+.habit-btn b{font-size:13px;font-weight:700}
+.habit-btn small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.habit-btn.on{background:var(--soft);border-color:var(--accent);color:var(--soft-ink)}
+.habit-btn.on small{color:var(--soft-ink);opacity:.85}
+.tr-select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink)}
+.habit-bars{display:grid;gap:6px}
+.hbar{display:grid;grid-template-columns:125px 1fr 24px;gap:8px;align-items:center;font-size:12px}
+.hbar-track{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.hbar-track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-hi),var(--accent));border-radius:inherit}
+
+/* ================= Unified Export & Preview ================= */
+.ex-links{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px}
+.ex-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--soft-ink);font-weight:700;font-size:11.5px}
+.ex-fmt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.ex-fmt button{border:0;background:transparent;border-radius:8px;padding:7px 4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ex-fmt button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+#exPreview{width:100%;min-height:150px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);resize:vertical}
+
+
+/* ================= Therapy-Friendly Polish ================= */
+.v-card textarea{min-height:60px}
+.slot-tr-link{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(63,169,140,.14);color:#2d826b}
+.tr-link-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.tr-link-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(63,169,140,.14);color:#2d826b;font-weight:700;font-size:11.5px}
+.v-card .v-scale-lbl{margin-top:2px}
+.btn.danger-soft{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 28%,transparent);background:color-mix(in srgb,var(--danger) 6%,transparent)}
+
+/* Print sections for Values Compass & Thought Records */
+.pr-section{margin-top:5mm;break-inside:avoid}
+.pr-h2{font-size:11pt;font-weight:800;margin:0 0 2mm;padding-bottom:1mm;border-bottom:.4mm solid #d98e04;color:#1f2327;letter-spacing:-.01em}
+.pr-val-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}
+.pr-val-card{border:.25mm solid #d9d3c6;border-radius:2.5mm;padding:2mm 2.5mm;background:#fcfaf5;break-inside:avoid}
+.pr-val-card h3{margin:0 0 .8mm;font-size:7.8pt;font-weight:800;display:flex;justify-content:space-between;gap:2mm}
+.pr-val-card p{margin:0;font-size:7pt;color:#3a3f45;line-height:1.35}
+.pr-val-scores{font-size:6.6pt;font-weight:700;color:#7a4f00;white-space:nowrap}
+.pr-tr-card{border:.25mm solid #d9d3c6;border-left:1.2mm solid #d98e04;border-radius:2.5mm;padding:2.2mm 2.8mm;margin-bottom:2.2mm;background:#fff;break-inside:avoid}
+.pr-tr-head{display:flex;justify-content:space-between;gap:4mm;font-size:7.2pt;font-weight:800;margin-bottom:1.2mm;color:#1f2327}
+.pr-tr-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2mm;font-size:6.8pt;line-height:1.35}
+.pr-tr-cols div b{display:block;font-size:6pt;text-transform:uppercase;letter-spacing:.06em;color:#6b7177;margin-bottom:.4mm}
+.pr-tr-foot{margin-top:1.2mm;padding-top:1mm;border-top:.2mm solid #e7e2d7;font-size:6.6pt;color:#2d826b;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -304,10 +404,20 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
     <button class="icon" id="viewBtn" aria-label="Show week grid"><svg class="ic"><use href="#i-grid"/></svg></button>
     <button class="icon" id="menuBtn" aria-label="Menu"><svg class="ic"><use href="#i-more"/></svg></button>
   </header>
+  <div class="mode-bar" role="tablist" aria-label="Workspace mode">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab on" data-mode="diary" role="tab" aria-selected="true">Diary</button>
+      <button type="button" class="mode-tab" data-mode="values" role="tab" aria-selected="false">Values</button>
+      <button type="button" class="mode-tab" data-mode="thoughts" role="tab" aria-selected="false">Thoughts</button>
+    </div>
+    <button type="button" class="mode-export" id="quickExportBtn" aria-label="Export &amp; preview"><svg class="ic"><use href="#i-sheet"/></svg>Export</button>
+  </div>
   <nav id="days" aria-label="Days of the week"></nav>
 </div>
 <main id="slots"></main>
 <section id="grid" hidden></section>
+<section id="valuesView" class="module" hidden></section>
+<section id="thoughtsView" class="module" hidden></section>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="editor">
@@ -352,26 +462,45 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
 <dialog id="export">
   <div class="sheet">
     <div class="grip" tabindex="-1" autofocus></div>
-    <h2>Export a date range</h2>
-    <div class="chips" id="exPresets">
-      <button type="button" class="chip" data-p="week">This week</button>
-      <button type="button" class="chip" data-p="lastweek">Last week</button>
-      <button type="button" class="chip" data-p="4w">Last 4 weeks</button>
-      <button type="button" class="chip" data-p="month">This month</button>
-      <button type="button" class="chip" data-p="lastmonth">Last month</button>
-      <button type="button" class="chip" data-p="all">Everything</button>
+    <h2>Export &amp; preview</h2>
+    <div class="lbl">Include modules <span>pick one or more</span></div>
+    <div class="chips" id="exMods">
+      <button type="button" class="chip on" data-mod="diary">Activity Diary</button>
+      <button type="button" class="chip on" data-mod="values">Values Compass</button>
+      <button type="button" class="chip on" data-mod="thoughts">Thought Records</button>
     </div>
-    <div class="range">
-      <label for="exFrom">From<input type="date" id="exFrom"></label>
-      <label for="exTo">To<input type="date" id="exTo"></label>
+    <div id="exDateWrap">
+      <div class="chips" id="exPresets" style="margin-bottom:8px">
+        <button type="button" class="chip" data-p="week">This week</button>
+        <button type="button" class="chip" data-p="lastweek">Last week</button>
+        <button type="button" class="chip" data-p="4w">Last 4 weeks</button>
+        <button type="button" class="chip" data-p="month">This month</button>
+        <button type="button" class="chip" data-p="lastmonth">Last month</button>
+        <button type="button" class="chip" data-p="all">Everything</button>
+      </div>
+      <div class="range">
+        <label for="exFrom">From<input type="date" id="exFrom"></label>
+        <label for="exTo">To<input type="date" id="exTo"></label>
+      </div>
+    </div>
+    <div class="ex-links" id="exLinks" role="status"></div>
+    <div class="lbl">Preview format</div>
+    <div class="ex-fmt" id="exFmt">
+      <button type="button" class="on" data-f="md">Markdown</button>
+      <button type="button" data-f="text">Plain Text</button>
+      <button type="button" data-f="csv">CSV</button>
+      <button type="button" data-f="json">JSON</button>
+    </div>
+    <textarea id="exPreview" readonly aria-label="Export preview"></textarea>
+    <div class="actions" style="flex-wrap:wrap">
+      <button type="button" class="btn primary" id="exCopyBtn">Copy</button>
+      <button type="button" class="btn" id="exDownloadBtn">Download</button>
+      <button type="button" class="btn" id="exPdfBtn">Print / PDF</button>
+      <button type="button" class="btn" id="exLinkBtn">Share link</button>
     </div>
     <p class="muted" id="exInfo" role="status"></p>
-    <div class="exgrid" id="exGrid">
-      <button type="button" class="extile" data-ex="pdf"><svg class="ic"><use href="#i-print"/></svg><b>PDF</b><small>One A4 page per week</small></button>
-      <button type="button" class="extile" data-ex="link"><svg class="ic"><use href="#i-link"/></svg><b>Share link</b><small id="exLinkInfo"></small></button>
-      <button type="button" class="extile" data-ex="csv"><svg class="ic"><use href="#i-sheet"/></svg><b>CSV</b><small>For Excel or Sheets</small></button>
-      <button type="button" class="extile" data-ex="text"><svg class="ic"><use href="#i-share"/></svg><b>Text</b><small>Share or copy</small></button>
-    </div>
+    <span id="exLinkInfo" hidden></span>
+    <div id="exGrid" hidden></div>
   </div>
 </dialog>
 
@@ -1027,6 +1156,662 @@ function importData(text){
 $('#rsFile').onchange = async ev => { const f = ev.target.files[0]; if (f) $('#rsText').value = await f.text(); };
 $('#rsCancel').onclick = () => closeSheet($('#restore'));
 $('#rsGo').onclick = () => { if (importData($('#rsText').value)) closeSheet($('#restore')); };
+
+
+/* ================= Values Compass & Thought Records ================= */
+const VALUE_DOMAINS = [
+  { id:'family', name:'Family', prompt:'What kind of relationships do you want to have with your family? What sort of brother/sister/mother/father/aunt/uncle/niece/nephew do you want to be?' },
+  { id:'marriage', name:'Marriage / Couple / Intimacy', prompt:'What kind of husband/wife/partner do you want to be? What quality of relationship do you want to build?' },
+  { id:'parenting', name:'Parenting', prompt:'What sort of parent do you want to be? What qualities do you want your children to see in you?' },
+  { id:'friendships', name:'Friendships / Social life', prompt:'What sort of friend do you want to be? What friendships is it important to cultivate?' },
+  { id:'career', name:'Career / Employment', prompt:'What kind of work is valuable to you? What qualities do you want to bring as an employee?' },
+  { id:'education', name:'Education / Personal growth', prompt:'How would you like to grow as a person? What skills or learning matter to you?' },
+  { id:'recreation', name:'Recreation / Fun / Leisure', prompt:'How would you like to enjoy yourself? What relaxes you? When are you most playful?' },
+  { id:'spirituality', name:'Spirituality', prompt:'What kind of relationship do you want with God / nature / the Earth?' },
+  { id:'citizenship', name:'Citizenship / Environment / Community', prompt:'What kind of environment do you want to be a part of? How do you want to contribute to your community?' },
+  { id:'health', name:'Health / Physical wellbeing', prompt:'What kind of values do you have regarding your physical wellbeing? How do you want to look after yourself?' }
+];
+
+const UNHELPFUL_HABITS = [
+  { id:'mental_filter', name:'Mental Filter', def:'Noticing only the negative stuff and dismissing anything positive or realistic.' },
+  { id:'judgements', name:'Judgements', def:'Making evaluations about events, ourselves, or others rather than describing facts.' },
+  { id:'mind_reading', name:'Mind-Reading', def:'Assuming we know what others are thinking (usually about us).' },
+  { id:'emotional_reasoning', name:'Emotional Reasoning', def:'“I feel bad so it must be bad; I feel anxious so I must be in danger.”' },
+  { id:'prediction', name:'Prediction', def:'Believing we know what is going to happen in the future.' },
+  { id:'mountains', name:'Mountains & Molehills', def:'Exaggerating risk/negatives or minimising positives and likely outcomes.' },
+  { id:'compare', name:'Compare & Despair', def:'Seeing only the good in others and comparing ourselves negatively against them.' },
+  { id:'catastrophising', name:'Catastrophising', def:'Imagining and believing that the worst possible thing will happen.' },
+  { id:'critical_self', name:'Critical Self', def:'Self-criticism or blaming ourselves for things not totally our responsibility.' },
+  { id:'shoulds', name:'Shoulds & Musts', def:'“I should / shouldn’t / must” creating pressure and unrealistic expectations.' },
+  { id:'black_white', name:'Black & White Thinking', def:'Seeing things as only good or bad, right or wrong, with no shades of grey.' },
+  { id:'memories', name:'Memories', def:'Current situations triggering upsetting memories as if danger is here and now.' }
+];
+
+const TR_EMOTIONS = ['Anxious','Stressed','Sad','Angry','Frustrated','Guilty','Ashamed','Worried','Overwhelmed','Low'];
+
+if (!db.values || typeof db.values !== 'object') db.values = {};
+if (!Array.isArray(db.thoughts)) db.thoughts = [];
+
+let appMode = 'diary';
+let activeThoughtId = null;
+const exMods = new Set(['diary','values','thoughts']);
+let exFmt = 'md';
+
+function setMode(mode){
+  appMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on);
+  });
+  const isDiary = mode === 'diary';
+  $('#prevBtn').hidden = $('#nextBtn').hidden = $('#weekBtn').hidden = $('#viewBtn').hidden = !isDiary;
+  $('#days').hidden = !isDiary || gridView;
+  $('#slots').hidden = !isDiary || gridView;
+  $('#grid').hidden = !isDiary || !gridView;
+  $('#valuesView').hidden = mode !== 'values';
+  $('#thoughtsView').hidden = mode !== 'thoughts';
+  if (mode === 'values') renderValues();
+  if (mode === 'thoughts') renderThoughts();
+}
+
+document.querySelectorAll('.mode-tab').forEach(b => {
+  b.addEventListener('click', () => setMode(b.dataset.mode));
+});
+$('#quickExportBtn').addEventListener('click', () => openExport());
+
+/* ---------- Values Compass ---------- */
+function getValueObj(id){
+  return db.values[id] ||= { text: '', importance: null, success: null };
+}
+
+function buildRadarSvg(){
+  const cx = 170, cy = 170, r = 115, n = VALUE_DOMAINS.length;
+  const pt = (i, val) => {
+    const ang = -Math.PI/2 + (i * 2 * Math.PI / n);
+    const dist = (val / 10) * r;
+    return [cx + Math.cos(ang)*dist, cy + Math.sin(ang)*dist];
+  };
+  let rings = '';
+  [2,4,6,8,10].forEach(lvl => {
+    const pts = VALUE_DOMAINS.map((_,i) => pt(i, lvl).join(',')).join(' ');
+    rings += `<polygon points="${pts}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  });
+  let axes = '', labels = '';
+  VALUE_DOMAINS.forEach((d,i) => {
+    const [x2,y2] = pt(i, 10);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="1"/>`;
+    const [lx,ly] = pt(i, 12.1);
+    const short = d.name.split('/')[0].trim();
+    labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="600" fill="var(--muted)">${esc(short)}</text>`;
+  });
+  const impPts = VALUE_DOMAINS.map((d,i) => pt(i, getValueObj(d.id).importance ?? 0).join(',')).join(' ');
+  const sucPts = VALUE_DOMAINS.map((d,i) => pt(i, getValueObj(d.id).success ?? 0).join(',')).join(' ');
+  return `<svg viewBox="0 0 340 340" aria-label="Values Compass radar chart">${rings}${axes}
+    <polygon points="${impPts}" fill="rgba(217,142,4,.18)" stroke="var(--accent)" stroke-width="2"/>
+    <polygon points="${sucPts}" fill="rgba(63,169,140,.22)" stroke="#3fa98c" stroke-width="2"/>
+    ${labels}</svg>`;
+}
+
+function renderValues(){
+  const rated = VALUE_DOMAINS.filter(d => {
+    const v = getValueObj(d.id);
+    return v.importance != null || v.success != null || (v.text && v.text.trim());
+  });
+  let maxGap = -99, gapName = '–';
+  VALUE_DOMAINS.forEach(d => {
+    const v = getValueObj(d.id);
+    if (v.importance != null && v.success != null) {
+      const g = v.importance - v.success;
+      if (g > maxGap) { maxGap = g; gapName = d.name.split('/')[0].trim(); }
+    }
+  });
+  const avgImp = (() => {
+    const vals = VALUE_DOMAINS.map(d => getValueObj(d.id).importance).filter(x => x != null);
+    return vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '–';
+  })();
+
+  const cards = VALUE_DOMAINS.map(d => {
+    const v = getValueObj(d.id);
+    let badge = '<span class="v-badge">Unrated</span>';
+    if (v.importance != null && v.success != null) {
+      const gap = v.importance - v.success;
+      badge = gap >= 3 ? `<span class="v-badge gap">Focus gap: -${gap}</span>` : `<span class="v-badge ok">Aligned (${gap >= 0 ? '-' + gap : '+' + (-gap)})</span>`;
+    }
+    const scaleBtns = (field) => Array.from({length:11}, (_,n) => {
+      const val = v[field];
+      const cls = [val === n && 'on', val != null && n < val && 'fill'].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-vid="${d.id}" data-vf="${field}" data-vn="${n}">${n}</button>`;
+    }).join('');
+    return `<article class="v-card">
+      <div class="v-top"><span class="v-title">${esc(d.name)}</span>${badge}</div>
+      <p class="v-prompt">${esc(d.prompt)}</p>
+      <textarea rows="2" placeholder="Write your value statement for this domain…" data-vtext="${d.id}">${esc(v.text || '')}</textarea>
+      <div><div class="v-scale-lbl"><span>Importance (0–10)</span><b>${v.importance ?? '–'}</b></div><div class="scale">${scaleBtns('importance')}</div></div>
+      <div><div class="v-scale-lbl"><span>Success this past month (0–10)</span><b>${v.success ?? '–'}</b></div><div class="scale">${scaleBtns('success')}</div></div>
+    </article>`;
+  }).join('');
+
+  $('#valuesView').innerHTML = `
+    <div class="mod-hero">
+      <div class="mod-head">
+        <div><h2>Values Compass</h2><p>Rate importance and past-month alignment across 10 life domains.</p></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Domains filled</span><b>${rated.length}/10</b></div>
+        <div class="kpi"><span>Avg importance</span><b>${avgImp}</b></div>
+        <div class="kpi"><span>Biggest gap</span><b>${maxGap > 0 ? esc(gapName) : '–'}</b></div>
+      </div>
+      <div class="radar-wrap">
+        ${buildRadarSvg()}
+        <div class="radar-legend">
+          <span><i style="background:var(--accent)"></i>Importance</span>
+          <span><i style="background:#3fa98c"></i>Success</span>
+        </div>
+      </div>
+    </div>
+    ${cards}`;
+}
+
+$('#valuesView').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-vid]');
+  if (!b) return;
+  const v = getValueObj(b.dataset.vid);
+  const n = +b.dataset.vn;
+  v[b.dataset.vf] = v[b.dataset.vf] === n ? null : n;
+  save(); renderValues();
+});
+$('#valuesView').addEventListener('input', ev => {
+  const id = ev.target.dataset.vtext;
+  if (!id) return;
+  getValueObj(id).text = ev.target.value;
+  save();
+});
+
+/* ---------- 4-Column Thought Record + 12 Unhelpful Habits ---------- */
+function newThought(){
+  const t = {
+    id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    date: iso(new Date()),
+    situation: '',
+    emotions: [{ name:'Anxious', pct: 60 }],
+    body: '',
+    thoughts: '',
+    habits: [],
+    behaviours: '',
+    valueDomain: '',
+    alignedAction: ''
+  };
+  db.thoughts.unshift(t);
+  activeThoughtId = t.id;
+  save(); renderThoughts();
+}
+
+function getActiveThought(){
+  if (!db.thoughts.length) return null;
+  let t = db.thoughts.find(x => x.id === activeThoughtId);
+  if (!t) { t = db.thoughts[0]; activeThoughtId = t.id; }
+  return t;
+}
+
+function renderThoughts(){
+  const t = getActiveThought();
+  const habitCounts = {};
+  db.thoughts.forEach(tr => (tr.habits || []).forEach(h => { habitCounts[h] = (habitCounts[h] || 0) + 1; }));
+  const maxC = Math.max(1, ...Object.values(habitCounts));
+  const topHabits = Object.entries(habitCounts).sort((a,b) => b[1]-a[1]).slice(0,5);
+  const linkedCount = db.thoughts.filter(x => x.valueDomain).length;
+
+  const listHtml = db.thoughts.map(tr => {
+    const on = t && tr.id === t.id;
+    const vName = tr.valueDomain ? (VALUE_DOMAINS.find(d => d.id === tr.valueDomain)?.name.split('/')[0].trim() || tr.valueDomain) : '';
+    return `<button type="button" class="tr-card ${on ? 'active' : ''}" data-trsel="${tr.id}">
+      <div class="tr-card-top"><span>${esc(tr.date || 'No date')}</span><span>${(tr.habits||[]).length} habits${vName ? ' · ' + esc(vName) : ''}</span></div>
+      <div class="tr-card-sit">${esc(tr.situation || 'Untitled thought record')}</div>
+    </button>`;
+  }).join('');
+
+  const editorHtml = t ? `
+    <div class="tr-editor" id="trEditor">
+      <div class="mod-head">
+        <div><h2 style="font-size:18px">4-Column Thought Record</h2><p>Link unhelpful thinking patterns to your Values Compass.</p></div>
+        <button type="button" class="btn ghost" id="trDelBtn" style="min-height:36px;padding:6px 10px">Delete</button>
+      </div>
+      <div class="range" style="grid-template-columns:1fr">
+        <label for="trDate">Date<input type="date" id="trDate" value="${esc(t.date || '')}"></label>
+      </div>
+      <div>
+        <label class="lbl" for="trSit">1. Situation / Trigger</label>
+        <textarea id="trSit" rows="2" placeholder="What happened? Where? When? Who with?">${esc(t.situation || '')}</textarea>
+      </div>
+      <div>
+        <div class="lbl">2. Feelings / Emotions (0–100%)</div>
+        <div class="chips" style="margin:6px 0">
+          ${TR_EMOTIONS.map(em => {
+            const has = (t.emotions||[]).some(x => x.name === em);
+            return `<button type="button" class="chip ${has ? 'on' : ''}" data-tremo="${esc(em)}">${esc(em)}</button>`;
+          }).join('')}
+        </div>
+        <div style="display:grid;gap:6px">
+          ${(t.emotions||[]).map((em,i) => `
+            <div class="tr-emo-row">
+              <strong style="font-size:13px">${esc(em.name)}</strong>
+              <input type="range" min="0" max="100" step="5" value="${em.pct}" data-trpct="${i}" style="--v:${em.pct}%">
+              <span style="font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums">${em.pct}%</span>
+            </div>`).join('')}
+        </div>
+        <label class="lbl" for="trBody" style="margin-top:8px">Body sensations</label>
+        <input type="text" id="trBody" value="${esc(t.body || '')}" placeholder="e.g. tight chest, racing heart, knots in stomach">
+      </div>
+      <div>
+        <label class="lbl" for="trThoughts">3. Unhelpful Thoughts / Images</label>
+        <textarea id="trThoughts" rows="3" placeholder="What went through your mind? What disturbed you?">${esc(t.thoughts || '')}</textarea>
+        <div class="lbl" style="margin-top:8px">Unhelpful Thinking Habits <span>tap any that apply</span></div>
+        <div class="habit-grid" style="margin-top:6px">
+          ${UNHELPFUL_HABITS.map(h => {
+            const on = (t.habits||[]).includes(h.id);
+            return `<button type="button" class="habit-btn ${on ? 'on' : ''}" data-trhab="${h.id}">
+              <b>${esc(h.name)}</b><small>${esc(h.def)}</small>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="trBehav">4. Behaviours</label>
+        <textarea id="trBehav" rows="2" placeholder="What did you do in response to your thoughts?">${esc(t.behaviours || '')}</textarea>
+      </div>
+      <div>
+        <label class="lbl" for="trVal">Values Compass link <span>optional</span></label>
+        <select id="trVal" class="tr-select">
+          <option value="">— Not linked to a value domain —</option>
+          ${VALUE_DOMAINS.map(d => `<option value="${d.id}" ${t.valueDomain === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}
+        </select>
+        <label class="lbl" for="trAligned" style="margin-top:8px">Values-aligned alternative action</label>
+        <textarea id="trAligned" rows="2" placeholder="What small action would move you toward this value?">${esc(t.alignedAction || '')}</textarea>
+      </div>
+    </div>` : `<div class="mod-hero"><p class="muted" style="text-align:center">No thought records yet. Tap <strong>+ New Thought Record</strong> to start.</p></div>`;
+
+  $('#thoughtsView').innerHTML = `
+    <div class="mod-hero">
+      <div class="mod-head">
+        <div><h2>Thought Records</h2><p>4-column CBT log with 12 unhelpful thinking habits.</p></div>
+        <button type="button" class="btn primary" id="trNewBtn" style="min-height:40px;padding:8px 14px;font-size:13.5px">+ New Record</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Total records</span><b>${db.thoughts.length}</b></div>
+        <div class="kpi"><span>Linked to values</span><b>${linkedCount}</b></div>
+        <div class="kpi"><span>Habits tagged</span><b>${Object.values(habitCounts).reduce((a,b)=>a+b,0)}</b></div>
+      </div>
+      ${topHabits.length ? `<div class="habit-bars">${topHabits.map(([hid,c]) => {
+        const hn = UNHELPFUL_HABITS.find(x => x.id === hid)?.name || hid;
+        return `<div class="hbar"><span>${esc(hn)}</span><div class="hbar-track"><i style="width:${(c/maxC*100).toFixed(0)}%"></i></div><b style="text-align:right">${c}</b></div>`;
+      }).join('')}</div>` : ''}
+    </div>
+    ${listHtml ? `<div class="tr-list">${listHtml}</div>` : ''}
+    ${editorHtml}`;
+
+  $('#trNewBtn').onclick = newThought;
+  if (t) {
+    $('#trDate').onchange = e => { t.date = e.target.value; save(); renderThoughts(); };
+    $('#trSit').oninput = e => { t.situation = e.target.value; save(); };
+    $('#trBody').oninput = e => { t.body = e.target.value; save(); };
+    $('#trThoughts').oninput = e => { t.thoughts = e.target.value; save(); };
+    $('#trBehav').oninput = e => { t.behaviours = e.target.value; save(); };
+    $('#trVal').onchange = e => { t.valueDomain = e.target.value; save(); renderThoughts(); };
+    $('#trAligned').oninput = e => { t.alignedAction = e.target.value; save(); };
+    $('#trDelBtn').onclick = () => {
+      db.thoughts = db.thoughts.filter(x => x.id !== t.id);
+      activeThoughtId = db.thoughts[0]?.id || null;
+      save(); renderThoughts(); toast('Thought record deleted');
+    };
+  }
+}
+
+$('#thoughtsView').addEventListener('click', ev => {
+  const sel = ev.target.closest('[data-trsel]');
+  if (sel) { activeThoughtId = sel.dataset.trsel; renderThoughts(); return; }
+  const emo = ev.target.closest('[data-tremo]');
+  if (emo) {
+    const t = getActiveThought(); if (!t) return;
+    t.emotions ||= [];
+    const name = emo.dataset.tremo;
+    const idx = t.emotions.findIndex(x => x.name === name);
+    if (idx >= 0) t.emotions.splice(idx, 1); else t.emotions.push({ name, pct: 50 });
+    save(); renderThoughts(); return;
+  }
+  const hab = ev.target.closest('[data-trhab]');
+  if (hab) {
+    const t = getActiveThought(); if (!t) return;
+    t.habits ||= [];
+    const id = hab.dataset.trhab;
+    const idx = t.habits.indexOf(id);
+    if (idx >= 0) t.habits.splice(idx, 1); else t.habits.push(id);
+    save(); renderThoughts();
+  }
+});
+$('#thoughtsView').addEventListener('input', ev => {
+  const pct = ev.target.dataset.trpct;
+  if (pct != null) {
+    const t = getActiveThought(); if (!t || !t.emotions[pct]) return;
+    t.emotions[pct].pct = +ev.target.value;
+    ev.target.style.setProperty('--v', ev.target.value + '%');
+    ev.target.nextElementSibling.textContent = ev.target.value + '%';
+    save();
+  }
+});
+
+/* ---------- Unified Export & Preview (overrides original paintExport) ---------- */
+function buildExportContent(fmt){
+  const ok = ex.from && ex.to && ex.from <= ex.to;
+  const dates = ok ? rangeDates(ex.from, ex.to) : [];
+  const incD = exMods.has('diary'), incV = exMods.has('values'), incT = exMods.has('thoughts');
+  const dEntries = incD && ok ? dates.flatMap(k => {
+    const day = db.entries[k]; if (!day) return [];
+    return Object.keys(day).map(Number).sort((a,b)=>a-b).map(s => ({ date:k, slot:CONFIG.slots[s], ...day[s] }));
+  }) : [];
+  const vList = incV ? VALUE_DOMAINS.map(d => ({ id:d.id, name:d.name, ...getValueObj(d.id) })).filter(v => v.text || v.importance != null || v.success != null) : [];
+  const tList = incT ? db.thoughts.filter(tr => !ok || !tr.date || (tr.date >= iso(ex.from) && tr.date <= iso(ex.to))) : [];
+
+  if (fmt === 'json') {
+    const out = {};
+    if (incD) out.diary = Object.fromEntries(dates.filter(k => db.entries[k]).map(k => [k, db.entries[k]]));
+    if (incV) out.values = db.values;
+    if (incT) out.thoughts = tList;
+    return JSON.stringify(out, null, 2);
+  }
+  if (fmt === 'csv') {
+    const rows = [['Module','Date','Slot/Domain','Text/Situation','Mood/Emotions','Scores/Habits','Aligned Action']];
+    dEntries.forEach(e => {
+      const sc = SCORE_KEYS.filter(k=>e[k]!=null).map(k=>k.toUpperCase()+e[k]).join(' ');
+      rows.push(['Diary', e.date, e.slot, e.what||'', e.mood ? `${e.mood} ${e.pct}%` : '', sc, '']);
+    });
+    vList.forEach(v => rows.push(['Values', '', v.name, v.text||'', '', `Imp:${v.importance??''} Suc:${v.success??''}`, '']));
+    tList.forEach(tr => {
+      const em = (tr.emotions||[]).map(x=>`${x.name} ${x.pct}%`).join('; ');
+      const hb = (tr.habits||[]).map(id => UNHELPFUL_HABITS.find(h=>h.id===id)?.name || id).join('; ');
+      rows.push(['Thought Record', tr.date||'', tr.valueDomain||'', tr.situation||'', em, hb, tr.alignedAction||'']);
+    });
+    return rows.map(r => r.map(x => /[",\r\n]/.test(String(x)) ? `"${String(x).replace(/"/g,'""')}"` : x).join(',')).join('\r\n');
+  }
+  const md = fmt === 'md';
+  const lines = [];
+  if (incD) {
+    lines.push(md ? `# Activity Diary (${ok ? rangeTitle(ex.from, ex.to) : 'No range'})` : `ACTIVITY DIARY (${ok ? rangeTitle(ex.from, ex.to) : 'No range'})`);
+    if (!dEntries.length) lines.push('(No diary entries in range)');
+    else dEntries.forEach(e => lines.push(`${md ? '- ' : '  '}${e.date} ${e.slot}: ${e.what||''}${e.mood ? ` [${e.mood} ${e.pct}%]` : ''}`));
+    lines.push('');
+  }
+  if (incV) {
+    lines.push(md ? '# Values Compass' : 'VALUES COMPASS');
+    if (!vList.length) lines.push('(No value domains filled)');
+    else vList.forEach(v => lines.push(`${md ? '- **' : '  '}${v.name}${md ? '**' : ''}: Imp ${v.importance ?? '–'}/10, Suc ${v.success ?? '–'}/10${v.text ? ` — ${v.text}` : ''}`));
+    lines.push('');
+  }
+  if (incT) {
+    lines.push(md ? '# Thought Records' : 'THOUGHT RECORDS');
+    if (!tList.length) lines.push('(No thought records in range)');
+    else tList.forEach(tr => {
+      const em = (tr.emotions||[]).map(x=>`${x.name} ${x.pct}%`).join(', ');
+      const hb = (tr.habits||[]).map(id => UNHELPFUL_HABITS.find(h=>h.id===id)?.name || id).join(', ');
+      const vn = tr.valueDomain ? (VALUE_DOMAINS.find(d=>d.id===tr.valueDomain)?.name || tr.valueDomain) : '';
+      lines.push(`${md ? '## ' : ''}${tr.date || 'Undated'}${vn ? ` [Value: ${vn}]` : ''}`);
+      lines.push(`Situation: ${tr.situation || '–'}`);
+      if (em) lines.push(`Feelings: ${em}${tr.body ? ` (Body: ${tr.body})` : ''}`);
+      if (tr.thoughts) lines.push(`Thoughts: ${tr.thoughts}`);
+      if (hb) lines.push(`Habits: ${hb}`);
+      if (tr.behaviours) lines.push(`Behaviours: ${tr.behaviours}`);
+      if (tr.alignedAction) lines.push(`Aligned action: ${tr.alignedAction}`);
+      lines.push('');
+    });
+  }
+  return lines.join('\n').trim() || '(Select at least one module to export)';
+}
+
+function updateUnifiedExport(){
+  const ok = ex.from && ex.to && ex.from <= ex.to;
+  const dates = ok ? rangeDates(ex.from, ex.to) : [];
+  const dCnt = exMods.has('diary') && ok ? countEntries(db.entries, dates) : 0;
+  const vCnt = exMods.has('values') ? VALUE_DOMAINS.filter(d => { const v = getValueObj(d.id); return v.text || v.importance != null || v.success != null; }).length : 0;
+  const tList = exMods.has('thoughts') ? db.thoughts.filter(tr => !ok || !tr.date || (tr.date >= iso(ex.from) && tr.date <= iso(ex.to))) : [];
+  const linked = tList.filter(tr => tr.valueDomain).length;
+
+  $('#exDateWrap').hidden = !exMods.has('diary') && !exMods.has('thoughts');
+  $('#exLinks').innerHTML = [
+    exMods.has('diary') ? `<span class="ex-pill">Diary: ${dCnt}</span>` : '',
+    exMods.has('values') ? `<span class="ex-pill">Values: ${vCnt}/10</span>` : '',
+    exMods.has('thoughts') ? `<span class="ex-pill">Thoughts: ${tList.length}</span>` : '',
+    (exMods.has('thoughts') && linked) ? `<span class="ex-pill">${linked} linked to Values</span>` : ''
+  ].filter(Boolean).join('') || '<span class="muted">No modules selected</span>';
+
+  $('#exPreview').value = buildExportContent(exFmt);
+  $('#exInfo').textContent = ok ? rangeTitle(ex.from, ex.to) : 'All saved data';
+}
+
+paintExport = async function(){
+  const ok = ex.from && ex.to && ex.from <= ex.to;
+  $('#exPresets').querySelectorAll('.chip').forEach(b => {
+    const [f,t] = presetRange(b.dataset.p);
+    b.classList.toggle('on', ok && iso(f) === iso(ex.from) && iso(t) === iso(ex.to));
+  });
+  updateUnifiedExport();
+};
+
+$('#exMods').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-mod]'); if (!b) return;
+  const m = b.dataset.mod;
+  if (exMods.has(m)) exMods.delete(m); else exMods.add(m);
+  b.classList.toggle('on', exMods.has(m));
+  updateUnifiedExport();
+});
+$('#exFmt').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-f]'); if (!b) return;
+  exFmt = b.dataset.f;
+  $('#exFmt').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.f === exFmt));
+  updateUnifiedExport();
+});
+$('#exCopyBtn').onclick = async () => {
+  const text = $('#exPreview').value;
+  try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); }
+  catch { $('#exPreview').select(); document.execCommand('copy'); toast('Copied from preview'); }
+};
+$('#exDownloadBtn').onclick = () => {
+  const ext = { md:'md', text:'txt', csv:'csv', json:'json' }[exFmt];
+  const mime = { md:'text/markdown', text:'text/plain', csv:'text/csv', json:'application/json' }[exFmt];
+  shareFile(`activity-diary-export-${stamp()}.${ext}`, mime, $('#exPreview').value);
+};
+$('#exPdfBtn').onclick = () => { closeSheet($('#export')); printRange(db.entries, ex.from || weekStart, ex.to || addDays(weekStart, 6)); };
+$('#exLinkBtn').onclick = async () => {
+  const ok = ex.from && ex.to && ex.from <= ex.to;
+  if (!ok) { toast('Pick a valid date range'); return; }
+  const code = await encodeRange(rangeDates(ex.from, ex.to));
+  if (!code) { toast('Nothing logged in diary for this range'); return; }
+  await shareUrl(code, `Activity Diary — ${rangeTitle(ex.from, ex.to)}`);
+};
+
+
+/* ================= Therapy-Friendly Enhancements ================= */
+
+// 1. Add a "Reflect as Thought Record" button in the Activity Diary slot editor
+(() => {
+  const actions = document.querySelector('#editor .actions');
+  if (actions && !document.getElementById('edReflectBtn')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'edReflectBtn';
+    btn.className = 'btn';
+    btn.style.fontSize = '13px';
+    btn.style.padding = '10px 12px';
+    btn.textContent = 'Thought Record →';
+    btn.title = 'Start a 4-column Thought Record pre-filled from this diary slot';
+    actions.insertBefore(btn, actions.querySelector('.spacer'));
+    btn.onclick = () => {
+      if (!ed) return;
+      const what = $('#edWhat').value.trim();
+      const mood = ed.mood;
+      const pct = +$('#edPct').value;
+      // Save the slot first if it has content
+      const o = {};
+      if (what) o.what = what;
+      if (mood) { o.mood = mood; o.pct = pct; }
+      SCORE_KEYS.forEach(k => { if (ed[k] != null) o[k] = ed[k]; });
+      if (Object.keys(o).length) setEntry(ed.date, ed.slot, o);
+
+      const t = {
+        id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        date: ed.date,
+        situation: what ? `${CONFIG.slots[ed.slot]}: ${what}` : `${CONFIG.slots[ed.slot]}`,
+        emotions: mood ? [{ name: mood, pct: pct || 50 }] : [{ name: 'Anxious', pct: 50 }],
+        body: '',
+        thoughts: '',
+        habits: [],
+        behaviours: '',
+        valueDomain: '',
+        alignedAction: ''
+      };
+      db.thoughts.unshift(t);
+      activeThoughtId = t.id;
+      save();
+      closeSheet($('#editor'));
+      setMode('thoughts');
+      toast('Pre-filled Thought Record from diary slot');
+    };
+  }
+})();
+
+// 2. Two-tap delete safety & inline Value statement preview on Thought Records
+const _origRenderThoughts = renderThoughts;
+renderThoughts = function(){
+  _origRenderThoughts();
+  const t = getActiveThought();
+  if (!t) return;
+  // Two-tap confirm on Delete
+  const del = document.getElementById('trDelBtn');
+  if (del) {
+    del.classList.add('danger-soft');
+    del.onclick = () => {
+      if (!del.classList.contains('arm')) {
+        del.classList.add('arm');
+        del.textContent = 'Tap again to delete';
+        clearTimeout(del.t);
+        del.t = setTimeout(() => { del.classList.remove('arm'); del.textContent = 'Delete'; }, 3000);
+        return;
+      }
+      db.thoughts = db.thoughts.filter(x => x.id !== t.id);
+      activeThoughtId = db.thoughts[0]?.id || null;
+      save(); renderThoughts(); toast('Thought record deleted');
+    };
+  }
+  // Show linked Value Compass statement directly beneath dropdown
+  const sel = document.getElementById('trVal');
+  if (sel && t.valueDomain) {
+    const v = getValueObj(t.valueDomain);
+    if (v.text || v.importance != null || v.success != null) {
+      const box = document.createElement('div');
+      box.className = 'tr-link-row';
+      box.style.marginTop = '6px';
+      box.innerHTML = `<span class="tr-link-pill">Importance ${v.importance ?? '–'}/10 · Success ${v.success ?? '–'}/10</span>` +
+        (v.text ? `<span style="font-style:italic">“${esc(v.text)}”</span>` : '');
+      sel.insertAdjacentElement('afterend', box);
+    }
+  }
+};
+
+// 3. Upgrade JSON import/restore to also restore Values Compass & Thought Records
+const _origImportData = importData;
+importData = function(text){
+  let d; try { d = JSON.parse(text); } catch { alert("That isn't valid JSON."); return false; }
+  const src = d && (d.entries || d.diary || d);
+  let nDiary = 0, nVal = 0, nTr = 0;
+  if (src && typeof src === 'object') {
+    for (const [date, slots] of Object.entries(src)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !slots || typeof slots !== 'object') continue;
+      for (const [s, e] of Object.entries(slots)) {
+        const i = +s;
+        if (!(i >= 0 && i < CONFIG.slots.length) || !e || typeof e !== 'object') continue;
+        const c = clean(e); if (!Object.keys(c).length) continue;
+        (db.entries[date] ||= {})[i] = c; nDiary++;
+      }
+    }
+  }
+  if (d && d.values && typeof d.values === 'object') {
+    for (const [id, v] of Object.entries(d.values)) {
+      if (!VALUE_DOMAINS.some(x => x.id === id) || !v || typeof v !== 'object') continue;
+      db.values[id] = {
+        text: String(v.text || ''),
+        importance: v.importance != null ? Math.max(0, Math.min(10, Math.round(+v.importance))) : null,
+        success: v.success != null ? Math.max(0, Math.min(10, Math.round(+v.success))) : null
+      };
+      nVal++;
+    }
+  }
+  if (d && Array.isArray(d.thoughts)) {
+    const existingIds = new Set(db.thoughts.map(x => x.id));
+    d.thoughts.forEach(tr => {
+      if (!tr || typeof tr !== 'object') return;
+      const id = tr.id || ('tr_' + Date.now() + '_' + Math.random().toString(36).slice(2,6));
+      if (existingIds.has(id)) return;
+      db.thoughts.push({ ...tr, id });
+      existingIds.add(id);
+      nTr++;
+    });
+    db.thoughts.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+  }
+  save(); render();
+  if (appMode === 'values') renderValues();
+  if (appMode === 'thoughts') renderThoughts();
+  const parts = [];
+  if (nDiary) parts.push(`${nDiary} diary`);
+  if (nVal) parts.push(`${nVal} values`);
+  if (nTr) parts.push(`${nTr} thought`);
+  toast(parts.length ? `Imported: ${parts.join(', ')}` : 'Nothing new found to import');
+  return true;
+};
+
+// 4. Upgrade Print / PDF button in Unified Export to also print Values Compass & Thought Records
+$('#exPdfBtn').onclick = () => {
+  const from = ex.from || weekStart, to = ex.to || addDays(weekStart, 6);
+  const incD = exMods.has('diary'), incV = exMods.has('values'), incT = exMods.has('thoughts');
+  closeSheet($('#export'));
+  if (incD && !incV && !incT) { printRange(db.entries, from, to); return; }
+
+  const pages = [];
+  if (incD) {
+    renderPrint(db.entries, from, to);
+    pages.push($('#print').innerHTML);
+  }
+  if (incV) {
+    const vList = VALUE_DOMAINS.map(d => ({ ...d, ...getValueObj(d.id) })).filter(v => v.text || v.importance != null || v.success != null);
+    if (vList.length) {
+      pages.push(`<section class="pr-page"><div class="pr-section"><h2 class="pr-h2">Values Compass Summary</h2><div class="pr-val-grid">` +
+        vList.map(v => `<div class="pr-val-card"><h3><span>${esc(v.name)}</span><span class="pr-val-scores">Imp ${v.importance??'–'}/10 · Suc ${v.success??'–'}/10</span></h3><p>${esc(v.text || 'No statement written.')}</p></div>`).join('') +
+        `</div></div></section>`);
+    }
+  }
+  if (incT) {
+    const tList = db.thoughts.filter(tr => !tr.date || (tr.date >= iso(from) && tr.date <= iso(to)));
+    if (tList.length) {
+      pages.push(`<section class="pr-page"><div class="pr-section"><h2 class="pr-h2">4-Column Thought Records (${esc(rangeTitle(from, to))})</h2>` +
+        tList.map(tr => {
+          const em = (tr.emotions||[]).map(x => `${x.name} ${x.pct}%`).join(', ');
+          const hb = (tr.habits||[]).map(id => UNHELPFUL_HABITS.find(h => h.id === id)?.name || id).join(', ');
+          const vn = tr.valueDomain ? (VALUE_DOMAINS.find(d => d.id === tr.valueDomain)?.name || tr.valueDomain) : '';
+          return `<div class="pr-tr-card"><div class="pr-tr-head"><span>${esc(tr.date || 'Undated')}</span><span>${hb ? esc(hb) : ''}</span></div>
+            <div class="pr-tr-cols">
+              <div><b>1. Situation</b>${esc(tr.situation || '–')}</div>
+              <div><b>2. Feelings &amp; Body</b>${esc(em || '–')}${tr.body ? `<br>Body: ${esc(tr.body)}` : ''}</div>
+              <div><b>3. Thoughts / Images</b>${esc(tr.thoughts || '–')}</div>
+              <div><b>4. Behaviours</b>${esc(tr.behaviours || '–')}</div>
+            </div>
+            ${(vn || tr.alignedAction) ? `<div class="pr-tr-foot">${vn ? `Value: ${esc(vn)}` : ''}${vn && tr.alignedAction ? ' · ' : ''}${tr.alignedAction ? `Aligned action: ${esc(tr.alignedAction)}` : ''}</div>` : ''}
+          </div>`;
+        }).join('') + `</div></section>`);
+    }
+  }
+  if (!pages.length) { toast('Nothing to print for selected modules'); return; }
+  $('#print').innerHTML = pages.join('');
+  fitPrint();
+  setTimeout(() => window.print(), 250);
+};
 
 /* ---------- boot ---------- */
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
