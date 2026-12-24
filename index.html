@@ -377,6 +377,27 @@ body.sharing .top,body.sharing main,body.sharing #grid{display:none!important}
 .pr-tr-cols div b{display:block;font-size:6pt;text-transform:uppercase;letter-spacing:.06em;color:#6b7177;margin-bottom:.4mm}
 .pr-tr-foot{margin-top:1.2mm;padding-top:1mm;border-top:.2mm solid #e7e2d7;font-size:6.6pt;color:#2d826b;font-weight:700}
 
+
+/* ================= Thought Challenging (Evidence & Verdict) ================= */
+.tr-challenge{margin-top:4px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);display:grid;gap:12px}
+.tr-challenge-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tr-challenge-head h3{margin:0;font-size:14.5px;font-weight:750;letter-spacing:-.01em}
+.ev-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.ev-cols{grid-template-columns:1fr}}
+.ev-col{display:grid;gap:6px;align-content:start}
+.ev-col textarea{min-height:92px;background:var(--surface)}
+.verdict-box{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.verdict-box.for{border-left:4px solid #d9534f}
+.verdict-box.against{border-left:4px solid #3fa98c}
+.verdict-box.balanced{border-left:4px solid var(--accent)}
+.verdict-pill{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--soft-ink)}
+.verdict-box.against .verdict-pill{background:rgba(63,169,140,.15);color:#2d826b}
+.verdict-box.for .verdict-pill{background:rgba(217,83,79,.15);color:#b3302c}
+.belief-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.pr-tr-challenge{margin-top:1.4mm;padding-top:1.2mm;border-top:.2mm dashed #d9d3c6;font-size:6.5pt;line-height:1.35}
+.pr-tr-ev{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-top:.8mm}
+.pr-tr-ev div b{display:block;font-size:5.8pt;text-transform:uppercase;letter-spacing:.06em;color:#6b7177}
+
 </style>
 </head>
 <body>
@@ -1811,6 +1832,140 @@ $('#exPdfBtn').onclick = () => {
   $('#print').innerHTML = pages.join('');
   fitPrint();
   setTimeout(() => window.print(), 250);
+};
+
+
+/* ================= Thought Challenging (Evidence & Verdict) ================= */
+function countLines(txt){
+  return String(txt || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).length;
+}
+function computeVerdict(t){
+  const nFor = countLines(t.evidenceFor);
+  const nAgainst = countLines(t.evidenceAgainst);
+  if (!nFor && !nAgainst) return { cls:'balanced', label:'No evidence yet', text:'Add bullet points (one per line) supporting and not supporting the thought to analyse the balance.' };
+  if (nAgainst > nFor) return { cls:'against', label:`Evidence against outweighs (${nAgainst} vs ${nFor})`, text:'The facts point away from the original hot thought. Try writing a fairer, more balanced alternative below.' };
+  if (nFor > nAgainst) return { cls:'for', label:`Evidence for outweighs (${nFor} vs ${nAgainst})`, text:'There are real points supporting this concern. Focus on what is within your control or compassionate next steps.' };
+  return { cls:'balanced', label:`Evenly balanced (${nFor} vs ${nAgainst})`, text:'There is evidence on both sides. A balanced middle ground may fit the facts best.' };
+}
+
+// Wrap renderThoughts to inject the Thought Challenging section cleanly
+const _preChallengeRenderThoughts = renderThoughts;
+renderThoughts = function(){
+  _preChallengeRenderThoughts();
+  const t = getActiveThought();
+  const edEl = document.getElementById('trEditor');
+  if (!t || !edEl || document.getElementById('trChallenge')) return;
+
+  // Defaults for new fields
+  if (t.thoughtBelief == null) t.thoughtBelief = 60;
+  if (t.altBelief == null) t.altBelief = 70;
+  if (!Array.isArray(t.rerateEmotions)) t.rerateEmotions = [];
+
+  const v = computeVerdict(t);
+  const wrap = document.createElement('div');
+  wrap.className = 'tr-challenge';
+  wrap.id = 'trChallenge';
+  wrap.innerHTML = `
+    <div class="tr-challenge-head">
+      <h3>5. Challenge the Thought (Evidence &amp; Verdict)</h3>
+    </div>
+    <div>
+      <div class="belief-row">
+        <label class="lbl" for="trBelief" style="margin:0">How strongly do you believe the hot thought right now?</label>
+        <strong id="trBeliefOut" style="font-size:13px;font-variant-numeric:tabular-nums">${t.thoughtBelief}%</strong>
+      </div>
+      <input type="range" id="trBelief" min="0" max="100" step="5" value="${t.thoughtBelief}" style="--v:${t.thoughtBelief}%">
+    </div>
+    <div class="ev-cols">
+      <div class="ev-col">
+        <label class="lbl" for="trEvFor">Evidence FOR <span>(one point per line)</span></label>
+        <textarea id="trEvFor" rows="4" placeholder="Facts supporting the thought…">${esc(t.evidenceFor || '')}</textarea>
+      </div>
+      <div class="ev-col">
+        <label class="lbl" for="trEvAgainst">Evidence AGAINST <span>(one point per line)</span></label>
+        <textarea id="trEvAgainst" rows="4" placeholder="Facts NOT supporting the thought…">${esc(t.evidenceAgainst || '')}</textarea>
+      </div>
+    </div>
+    <div class="verdict-box ${v.cls}" id="trVerdictBox">
+      <span id="trVerdictText" style="flex:1;min-width:180px">${esc(v.text)}</span>
+      <span class="verdict-pill" id="trVerdictPill">${esc(v.label)}</span>
+    </div>
+    <div>
+      <label class="lbl" for="trAlt">Balanced Alternative Thought</label>
+      <textarea id="trAlt" rows="2" placeholder="What is a fairer, more balanced way of looking at this?">${esc(t.balancedThought || '')}</textarea>
+      <div class="belief-row" style="margin-top:6px">
+        <label class="lbl" for="trAltBelief" style="margin:0">How much do you believe this balanced thought?</label>
+        <strong id="trAltBeliefOut" style="font-size:13px;font-variant-numeric:tabular-nums">${t.altBelief}%</strong>
+      </div>
+      <input type="range" id="trAltBelief" min="0" max="100" step="5" value="${t.altBelief}" style="--v:${t.altBelief}%">
+    </div>
+    <div>
+      <label class="lbl" for="trRerateMood">Re-rate mood after challenging <span>(optional)</span></label>
+      <div style="display:grid;grid-template-columns:1fr auto 44px;gap:8px;align-items:center;margin-top:4px">
+        <input type="text" id="trRerateMood" value="${esc(t.rerateMood || '')}" placeholder="e.g. Low, Content, Relieved">
+        <input type="range" id="trReratePct" min="0" max="100" step="5" value="${t.reratePct ?? 40}" style="--v:${t.reratePct ?? 40}%;width:110px">
+        <strong id="trReratePctOut" style="font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums">${t.reratePct ?? 40}%</strong>
+      </div>
+    </div>
+  `;
+
+  // Insert right before the Values Compass link block
+  const valLabel = edEl.querySelector('label[for="trVal"]');
+  if (valLabel && valLabel.parentElement) edEl.insertBefore(wrap, valLabel.parentElement);
+  else edEl.appendChild(wrap);
+
+  const refreshVerdict = () => {
+    const nv = computeVerdict(t);
+    const box = document.getElementById('trVerdictBox');
+    box.className = 'verdict-box ' + nv.cls;
+    document.getElementById('trVerdictText').textContent = nv.text;
+    document.getElementById('trVerdictPill').textContent = nv.label;
+  };
+
+  document.getElementById('trBelief').oninput = e => {
+    t.thoughtBelief = +e.target.value;
+    e.target.style.setProperty('--v', t.thoughtBelief + '%');
+    document.getElementById('trBeliefOut').textContent = t.thoughtBelief + '%';
+    save();
+  };
+  document.getElementById('trEvFor').oninput = e => { t.evidenceFor = e.target.value; save(); refreshVerdict(); };
+  document.getElementById('trEvAgainst').oninput = e => { t.evidenceAgainst = e.target.value; save(); refreshVerdict(); };
+  document.getElementById('trAlt').oninput = e => { t.balancedThought = e.target.value; save(); };
+  document.getElementById('trAltBelief').oninput = e => {
+    t.altBelief = +e.target.value;
+    e.target.style.setProperty('--v', t.altBelief + '%');
+    document.getElementById('trAltBeliefOut').textContent = t.altBelief + '%';
+    save();
+  };
+  document.getElementById('trRerateMood').oninput = e => { t.rerateMood = e.target.value; save(); };
+  document.getElementById('trReratePct').oninput = e => {
+    t.reratePct = +e.target.value;
+    e.target.style.setProperty('--v', t.reratePct + '%');
+    document.getElementById('trReratePctOut').textContent = t.reratePct + '%';
+    save();
+  };
+};
+
+// Upgrade buildExportContent to include Evidence, Verdict & Balanced Thought
+const _origBuildExport = buildExportContent;
+buildExportContent = function(fmt){
+  const base = _origBuildExport(fmt);
+  if (fmt === 'json' || fmt === 'csv') return base;
+  if (!exMods.has('thoughts')) return base;
+  const ok = ex.from && ex.to && ex.from <= ex.to;
+  const tList = db.thoughts.filter(tr => !ok || !tr.date || (tr.date >= iso(ex.from) && tr.date <= iso(ex.to)));
+  const extra = tList.filter(tr => tr.evidenceFor || tr.evidenceAgainst || tr.balancedThought);
+  if (!extra.length) return base;
+  const lines = [base, '', fmt === 'md' ? '### Evidence & Verdict Summary' : 'EVIDENCE & VERDICT SUMMARY'];
+  extra.forEach(tr => {
+    const v = computeVerdict(tr);
+    lines.push(`${tr.date || 'Undated'} — ${v.label}`);
+    if (tr.evidenceFor) lines.push(`  For: ${tr.evidenceFor.replace(/\r?\n/g, '; ')}`);
+    if (tr.evidenceAgainst) lines.push(`  Against: ${tr.evidenceAgainst.replace(/\r?\n/g, '; ')}`);
+    if (tr.balancedThought) lines.push(`  Balanced thought (${tr.altBelief ?? 70}%): ${tr.balancedThought}`);
+    if (tr.rerateMood) lines.push(`  Re-rated mood: ${tr.rerateMood} ${tr.reratePct ?? 40}%`);
+  });
+  return lines.join('\n');
 };
 
 /* ---------- boot ---------- */
